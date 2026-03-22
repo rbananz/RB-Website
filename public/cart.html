@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Alyxer Studios — Cart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="/shared.css"/>
+</head>
+<body><nav class="topbar">
+  <a class="t-logo" href="/index.html">
+    <img src="/uploads/alyxer-logo.png" style="width:22px;height:22px;border-radius:5px;object-fit:cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt=""/>
+    <div class="t-logo-mark" style="display:none">A</div>
+    <span class="t-logo-name" data-store-name>Alyxer Studios</span>
+  </a>
+  <div class="t-sep"></div>
+  <div class="t-nav">
+    <a class="ni " href="/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="ni-label">Market</span></a>
+    <a class="ni " href="/dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span class="ni-label">Dashboard</span></a>
+    <a class="ni " href="/inventory.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg><span class="ni-label">Inventory</span></a>
+    <a class="ni " href="/community.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span class="ni-label">Community</span></a>
+    <a class="ni " href="/messages.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="ni-label">Messages</span></a>
+    <a class="ni " href="/search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="ni-label">Search</span></a>
+  </div>
+  <div class="t-right">
+    <a class="ni" href="/cart.html" id="nav-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></a>
+    <a class="ni" href="/notifications.html" id="nav-notif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><div class="dot"></div></a>
+    <a class="ni" href="/settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></a>
+    <div class="t-sep"></div>
+    <a class="t-avatar" href="/profile.html" id="nav-av">AX</a>
+  </div>
+</nav>
+<div class="main" style="padding-bottom:72px">
+  <div class="content">
+    <div class="page-header fade-up">
+      <div class="ph-row">
+        <div><div class="ph-eyebrow">Checkout</div><h1>Cart</h1></div>
+        <a href="/index.html" class="btn btn-ghost btn-sm">Continue Shopping</a>
+      </div>
+    </div>
+    <div style="padding-top:20px;display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start" class="cart-layout">
+      <div id="cart-items"></div>
+      <div style="position:sticky;top:calc(52px + 20px)">
+        <div class="card" style="margin-bottom:12px">
+          <div class="section-label" style="margin-bottom:14px">Order Summary</div>
+          <div id="cart-lines"></div>
+          <div style="border-top:1px solid var(--b1);margin-top:10px;padding-top:12px;display:flex;justify-content:space-between;font-size:16px;font-weight:700">
+            <span>Total</span><span id="cart-total">—</span>
+          </div>
+          <button class="btn btn-primary" style="width:100%;margin-top:14px;padding:11px;font-size:13px" id="checkout-btn" onclick="checkout()">Checkout</button>
+        </div>
+        <div class="card" style="padding:14px 16px">
+          <div class="section-label" style="margin-bottom:10px">Coupon</div>
+          <div style="display:flex;gap:7px">
+            <input class="form-input" id="coupon-inp" placeholder="Enter code" style="flex:1;font-size:12px"/>
+            <button class="btn btn-ghost btn-sm" onclick="applyCoupon()">Apply</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>@media(max-width:768px){.cart-layout{grid-template-columns:1fr!important}}</style>
+<nav class="mobile-nav">
+  <a href="/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Market</a>
+  <a href="/dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Home</a>
+  <a href="/messages.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Messages</a>
+  <a href="/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>Profile</a>
+</nav>
+<script src="/api.js"></script>
+<script>
+let _user = null;
+document.addEventListener('DOMContentLoaded', async()=>{
+  _user = await Alyxer.init(true); if(!_user) return;
+  const nav=document.getElementById('nav-av');
+  if(_user.avatar) nav.innerHTML=`<img src="${_user.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:6px"/>`;
+  loadCart();
+});
+async function loadCart(){
+  try{
+    const data = await Alyxer.get('/api/cart');
+    const items = data.items||data||[];
+    const subtotal = data.subtotal||(items.reduce((s,a)=>s+(a.price||0),0));
+    const total    = data.total||subtotal;
+    const ci = document.getElementById('cart-items');
+    const cl = document.getElementById('cart-lines');
+    if(!items.length){
+      ci.innerHTML='<div class="empty"><div class="empty-ico">🛒</div><div class="empty-t">Cart is empty</div><p class="empty-s">Add some assets from the marketplace!</p><a href="/index.html" class="btn btn-primary btn-sm" style="margin-top:10px">Browse Market</a></div>';
+      cl.innerHTML=''; document.getElementById('cart-total').textContent='—';
+      const btn=document.getElementById('checkout-btn'); btn.disabled=true; btn.textContent='Cart is empty';
+      return;
+    }
+    ci.innerHTML='<div style="display:flex;flex-direction:column;gap:10px">'+items.map(a=>`
+      <div class="card" style="display:flex;align-items:center;gap:14px;padding:12px 14px">
+        <div style="width:60px;height:40px;border-radius:8px;background:var(--s3);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;overflow:hidden">
+          ${a.thumbnail?`<img src="${a.thumbnail}" style="width:100%;height:100%;object-fit:cover"/>`:{script:'⚙️',ui:'🎨',map:'🗺️',model:'🧊',gfx:'💥',other:'📦'}[a.type]||'📦'}
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${a.title}</div>
+          <div style="font-size:11px;color:var(--t3)">@${a.seller_name||'?'} · ${a.type}</div>
+        </div>
+        <div class="${a.price===0?'price-free':''}" style="font-size:15px;font-weight:700;flex-shrink:0">${a.price===0?'Free':a.price.toLocaleString()+' R$'}</div>
+        <button onclick="removeItem(${a.id})" class="btn btn-danger btn-sm" style="flex-shrink:0">✕</button>
+      </div>`).join('')+'</div>';
+    cl.innerHTML=`<div style="display:flex;flex-direction:column;gap:8px">
+      <div class="s-line"><span>Subtotal</span><span>${subtotal.toLocaleString()} R$</span></div>
+      ${data.discount?`<div class="s-line" style="color:var(--green)"><span>Discount</span><span>-${data.discount.toLocaleString()} R$</span></div>`:''}
+    </div>`;
+    document.getElementById('cart-total').textContent=total>0?total.toLocaleString()+' R$':'Free';
+    const btn=document.getElementById('checkout-btn');
+    const canAfford=!_user||_user.robux>=total;
+    btn.disabled=!canAfford;
+    btn.textContent=total>0?`Buy for ${total.toLocaleString()} R$`:'Get Free Assets';
+    if(!canAfford) btn.textContent=`Need ${(total-(_user?.robux||0)).toLocaleString()} more R$`;
+  }catch(e){Alyxer.toast(e.message,'error');}
+}
+async function removeItem(id){await Alyxer.del(`/api/cart/${id}`);Alyxer.toast('Removed');loadCart();}
+async function applyCoupon(){const c=document.getElementById('coupon-inp').value.trim();if(!c)return;try{await Alyxer.post('/api/cart/coupon',{code:c});Alyxer.toast('Coupon applied ✅');loadCart();}catch(e){Alyxer.toast(e.message,'error');}}
+async function checkout(){
+  const btn=document.getElementById('checkout-btn');
+  btn.disabled=true; btn.textContent='Processing…';
+  try{
+    const d=await Alyxer.post('/api/checkout');
+    Alyxer.toast(`Purchase complete! ${d.count} asset${d.count!==1?'s':''} added 📦`);
+    setTimeout(()=>location.href='/inventory.html',1500);
+  }catch(e){Alyxer.toast(e.message,'error');loadCart();}
+}
+</script>
+</body></html>

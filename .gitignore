@@ -1,0 +1,8 @@
+node_modules/
+.env
+db/alyxer.db
+db/sessions.db
+public/uploads/assets/*
+public/uploads/thumbnails/*
+!public/uploads/assets/.gitkeep
+!public/uploads/thumbnails/.gitkeep

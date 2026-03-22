@@ -1,0 +1,748 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+<Meta name="ExplicitAutoJoints">true</Meta>
+<External>null</External>
+<External>nil</External>
+<Item class="DataModel" referent="RBXD21A20F540194E58A69A1104">
+<Properties>
+  <string name="Name">AlyxerGame</string>
+  <int name="GameId">0</int>
+  <token name="PlaceVersion">1</token>
+</Properties>
+
+<Item class="ServerScriptService" referent="RBX08FC060D6DA34F50A543C484">
+<Properties><string name="Name">ServerScriptService</string></Properties>
+
+<Item class="ModuleScript" referent="RBX7B919BD82EC44335BDBC46C2">
+<Properties>
+<string name="Name">AlyxerCore</string>
+<ProtectedString name="Source"><![CDATA[--[[
+╔══════════════════════════════════════════════════════════════════╗
+║              ALYXER MARKETPLACE — STUDIO MODULE                 ║
+║                    Auto-configured for your account             ║
+╚══════════════════════════════════════════════════════════════════╝
+
+QUICK START:
+  1. Place this ModuleScript in ServerScriptService
+  2. Create a Script in ServerScriptService with:
+       local Alyxer = require(script.Parent.AlyxerStudio)
+  3. Use Alyxer.registerGamepass() to map purchases to in-game perks
+  4. Players who bought your assets on Alyxer get access automatically
+
+WHAT IT DOES:
+  • Checks every player against your Alyxer purchases on join
+  • Automatically grants Roblox Gamepass access to buyers
+  • Fires your custom callback functions for each owned asset
+  • Reports usage back to Alyxer for analytics
+--]]
+
+local AlyxerStudio = {}
+
+-- ═══════════════════════════════════════════════════════════════
+-- CONFIG — Edit these values
+-- ═══════════════════════════════════════════════════════════════
+local CONFIG = {
+  -- Your Alyxer API key (find it at alyxer.xyz/studio)
+  API_KEY    = "YOUR_API_KEY_HERE",
+  ALYXER_URL = "https://alyxer.xyz",
+  GAME_ID    = tostring(game.GameId),
+  DEBUG      = false,  -- Set true to see logs in Output
+}
+
+-- ═══════════════════════════════════════════════════════════════
+-- GAMEPASS MAP
+-- Add entries here for each asset you sell that has a Roblox Gamepass
+-- Format:
+--   [GAMEPASS_ID] = {
+--     name     = "Asset name from Alyxer",
+--     callback = function(player) ... end
+--   }
+-- ═══════════════════════════════════════════════════════════════
+local GAMEPASS_MAP = {
+  --[[
+  EXAMPLE — replace with your real Gamepass IDs:
+  
+  [123456789] = {
+    name = "Admin Panel",
+    callback = function(player)
+      -- Grant admin powers
+      local adminTag = Instance.new("BoolValue")
+      adminTag.Name  = "AlyxerAdmin"
+      adminTag.Value = true
+      adminTag.Parent = player
+      print("[Alyxer] " .. player.Name .. " has Admin access")
+    end
+  },
+  
+  [987654321] = {
+    name = "VIP Kit",
+    callback = function(player)
+      player.leaderstats.Coins.Value += 1000
+    end
+  },
+  --]]
+}
+
+-- ═══════════════════════════════════════════════════════════════
+-- INTERNALS — Do not edit below this line
+-- ═══════════════════════════════════════════════════════════════
+local Players            = game:GetService("Players")
+local MarketplaceService = game:GetService("MarketplaceService")
+local HttpService        = game:GetService("HttpService")
+local RunService         = game:GetService("RunService")
+
+local function log(...)
+  if CONFIG.DEBUG then
+    print("[Alyxer]", ...)
+  end
+end
+
+local function httpPost(endpoint, data)
+  if not RunService:IsServer() then return nil end
+  local ok, result = pcall(function()
+    return HttpService:RequestAsync({
+      Url     = CONFIG.ALYXER_URL .. endpoint,
+      Method  = "POST",
+      Headers = {
+        ["Content-Type"] = "application/json",
+        ["X-API-Key"]    = CONFIG.API_KEY,
+        ["X-Game-Id"]    = CONFIG.GAME_ID,
+      },
+      Body = HttpService:JSONEncode(data or {}),
+    })
+  end)
+  if not ok then log("HTTP error:", result); return nil end
+  if result.StatusCode ~= 200 then log("API:", result.StatusCode); return nil end
+  local decoded
+  pcall(function() decoded = HttpService:JSONDecode(result.Body) end)
+  return decoded
+end
+
+local function ownsGamepass(player, id)
+  local ok, owns = pcall(MarketplaceService.UserOwnsGamePassAsync, MarketplaceService, player.UserId, id)
+  return ok and owns
+end
+
+local function checkAndGrantPlayer(player)
+  log("Checking:", player.Name)
+  for gpId, asset in pairs(GAMEPASS_MAP) do
+    if ownsGamepass(player, gpId) then
+      log(player.Name, "→", asset.name, "(Gamepass", gpId, ")")
+      -- Fire callback
+      if asset.callback then
+        local ok, err = pcall(asset.callback, player)
+        if not ok then warn("[Alyxer] Callback error for", asset.name, ":", err) end
+      end
+      -- Notify Alyxer (fire and forget)
+      task.spawn(httpPost, "/api/studio/grant", {
+        player_id   = player.UserId,
+        player_name = player.Name,
+        gamepass_id = gpId,
+        asset_name  = asset.name,
+      })
+    end
+  end
+end
+
+-- ── PUBLIC API ─────────────────────────────────────────────────
+
+--- Register a gamepass to check and grant on player join
+--- @param gamepassId  number   Your Roblox Gamepass ID
+--- @param name        string   Asset name (for logging)
+--- @param callback    function Called with (player) when ownership confirmed
+function AlyxerStudio.registerGamepass(gamepassId, name, callback)
+  GAMEPASS_MAP[gamepassId] = { name = name, callback = callback }
+  log("Registered:", name, "(GP:" .. gamepassId .. ")")
+end
+
+--- Manually check a player (useful for rejoins, level changes, etc.)
+function AlyxerStudio.checkPlayer(player)
+  checkAndGrantPlayer(player)
+end
+
+--- Prompt a player to buy a gamepass (e.g. from a shop UI)
+function AlyxerStudio.promptPurchase(player, gamepassId)
+  MarketplaceService:PromptGamePassPurchase(player, gamepassId)
+end
+
+--- Get all registered gamepasses
+function AlyxerStudio.getRegisteredGamepasses()
+  return GAMEPASS_MAP
+end
+
+-- ── AUTO HOOKS ──────────────────────────────────────────────────
+
+-- Check players on join
+Players.PlayerAdded:Connect(function(player)
+  task.wait(2)  -- Brief delay for loading
+  checkAndGrantPlayer(player)
+end)
+
+-- Check existing players (if module loads late)
+for _, player in ipairs(Players:GetPlayers()) do
+  task.spawn(function()
+    task.wait(1)
+    checkAndGrantPlayer(player)
+  end)
+end
+
+-- Re-check on gamepass purchase during session
+MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(player, gpId, purchased)
+  if purchased and GAMEPASS_MAP[gpId] then
+    log(player.Name, "just bought GP", gpId)
+    checkAndGrantPlayer(player)
+  end
+end)
+
+log("Module loaded ✓ — Game:", CONFIG.GAME_ID)
+
+return AlyxerStudio
+]]></ProtectedString>
+</Properties>
+</Item>
+
+<Item class="Script" referent="RBX54A0E05B6ACE496E895C1F08">
+<Properties>
+<string name="Name">AlyxerServer</string>
+<bool name="Disabled">false</bool>
+<token name="RunContext">0</token>
+<ProtectedString name="Source"><![CDATA[-- AlyxerServer: Paste your gamepass IDs here
+-- Get this file pre-configured with your key from alyxer.xyz/studio
+
+local Players = game:GetService("Players")
+local MarketplaceService = game:GetService("MarketplaceService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Alyxer = require(script.Parent.AlyxerCore)
+
+-- Create remote events
+local function makeRemote(name, cls)
+  local existing = ReplicatedStorage:FindFirstChild(name)
+  if existing then return existing end
+  local r = Instance.new(cls or "RemoteEvent")
+  r.Name = name
+  r.Parent = ReplicatedStorage
+  return r
+end
+
+local grantedEvent = makeRemote("AlyxerGranted")
+local shopEvent    = makeRemote("AlyxerShopData")
+local buyFunc      = makeRemote("AlyxerBuyRequest", "RemoteFunction")
+
+-- ==========================================================
+-- REGISTER YOUR GAMEPASSES HERE
+-- ==========================================================
+-- Uncomment and fill in your real Gamepass IDs:
+--[[
+Alyxer.RegisterGamepass(123456789, "Admin Panel", function(player)
+  local tag = Instance.new("BoolValue")
+  tag.Name   = "IsAdmin"
+  tag.Parent = player
+  print("[Alyxer] " .. player.Name .. " has Admin access!")
+end)
+
+Alyxer.RegisterGamepass(987654321, "VIP Pack", function(player)
+  print("[Alyxer] " .. player.Name .. " has VIP!")
+end)
+--]]
+
+-- Build shop item list for the in-game UI
+local function getShopItems()
+  local items = {}
+  for gpId, data in pairs(Alyxer.Gamepasses) do
+    table.insert(items, {
+      id    = gpId,
+      name  = data.name  or "Asset",
+      desc  = data.desc  or "From Alyxer Marketplace",
+      price = data.price or 0,
+      icon  = data.icon  or "🎁",
+    })
+  end
+  return items
+end
+
+-- Auto-check players on join
+Players.PlayerAdded:Connect(function(player)
+  task.wait(2)
+  Alyxer.GrantPlayer(player)
+  task.wait(1)
+  shopEvent:FireClient(player, getShopItems())
+end)
+
+-- Check players already in the game
+for _, player in ipairs(Players:GetPlayers()) do
+  task.spawn(function()
+    task.wait(1)
+    Alyxer.GrantPlayer(player)
+    task.wait(0.5)
+    shopEvent:FireClient(player, getShopItems())
+  end)
+end
+
+-- Handle in-game purchase requests
+buyFunc.OnServerInvoke = function(player, gpId)
+  if Alyxer.Gamepasses[gpId] then
+    Alyxer.PromptPurchase(player, gpId)
+    return true
+  end
+  return false
+end
+
+-- Re-check after purchase
+MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(player, gpId, purchased)
+  if purchased then
+    task.wait(1)
+    Alyxer.GrantPlayer(player)
+  end
+end)
+
+print("[Alyxer] ============================================")
+print("[Alyxer] Server started!")
+print("[Alyxer] Game ID:", game.GameId)
+print("[Alyxer] Add gamepasses above, then publish.")
+print("[Alyxer] Docs: alyxer.xyz/studio")
+print("[Alyxer] ============================================")
+]]></ProtectedString>
+</Properties>
+</Item>
+
+</Item>
+
+<Item class="ReplicatedStorage" referent="RBX6A20790BC21E49528F85DDFD">
+<Properties><string name="Name">ReplicatedStorage</string></Properties>
+</Item>
+
+<Item class="StarterGui" referent="RBX2E99D4524CEF45DE91215409">
+<Properties>
+  <string name="Name">StarterGui</string>
+  <bool name="ResetPlayerGuiOnSpawn">true</bool>
+  <token name="ScreenOrientation">0</token>
+  <bool name="ShowDevelopmentGui">true</bool>
+</Properties>
+
+<Item class="ScreenGui" referent="RBX49DA058FA6B74458991163AE">
+<Properties>
+  <string name="Name">AlyxerShopGui</string>
+  <bool name="ResetOnSpawn">false</bool>
+  <bool name="Enabled">true</bool>
+  <int name="ZIndexBehavior">0</int>
+</Properties>
+
+<Item class="LocalScript" referent="RBX97683038BA3E42B687FD08DE">
+<Properties>
+<string name="Name">AlyxerShopClient</string>
+<bool name="Disabled">false</bool>
+<ProtectedString name="Source"><![CDATA[-- AlyxerShopClient: In-game shop UI
+-- Handles shop button, item display, purchase prompts, toast notifications
+
+local Players            = game:GetService("Players")
+local TweenService       = game:GetService("TweenService")
+local ReplicatedStorage  = game:GetService("ReplicatedStorage")
+local MarketplaceService = game:GetService("MarketplaceService")
+
+local player    = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+local gui       = playerGui:WaitForChild("AlyxerShopGui")
+
+local shopPanel  = gui:WaitForChild("ShopPanel")
+local shopBtn    = gui:WaitForChild("ShopButton")
+local toast      = gui:WaitForChild("AlyxerToast")
+local itemList   = shopPanel:WaitForChild("ItemList")
+local closeBtn   = shopPanel:WaitForChild("Header"):WaitForChild("CloseBtn")
+
+local grantedEvent = ReplicatedStorage:WaitForChild("AlyxerGranted", 15)
+local shopEvent    = ReplicatedStorage:WaitForChild("AlyxerShopData", 15)
+local buyFunc      = ReplicatedStorage:WaitForChild("AlyxerBuyRequest", 15)
+
+local isOpen = false
+
+-- ── TOAST ──────────────────────────────────────────────────────
+local function showToast(msg)
+  local lbl = toast:FindFirstChild("ToastLabel")
+  if lbl then lbl.Text = msg end
+  toast.Visible = true
+  TweenService:Create(toast, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+    { Position = UDim2.new(0.5,-200,0,24) }):Play()
+  task.wait(3.5)
+  local t2 = TweenService:Create(toast, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+    { Position = UDim2.new(0.5,-200,0,-80) })
+  t2:Play()
+  t2.Completed:Wait()
+  toast.Visible = false
+end
+
+-- ── BUILD ITEM CARD ────────────────────────────────────────────
+local RED  = Color3.fromRGB(224, 53, 53)
+local RED2 = Color3.fromRGB(180, 30, 30)
+local BG1  = Color3.fromRGB(15, 15, 20)
+local BG2  = Color3.fromRGB(22, 22, 30)
+local TXT  = Color3.fromRGB(240, 240, 250)
+local TXT2 = Color3.fromRGB(140, 140, 170)
+
+local function buildCard(item)
+  local card = Instance.new("Frame")
+  card.Name = "Card_" .. tostring(item.id)
+  card.Size = UDim2.new(1, 0, 0, 74)
+  card.BackgroundColor3 = BG2
+  card.BorderSizePixel = 0
+  local corner = Instance.new("UICorner", card)
+  corner.CornerRadius = UDim.new(0, 10)
+  local stroke = Instance.new("UIStroke", card)
+  stroke.Color = Color3.fromRGB(40, 40, 55)
+  stroke.Thickness = 1
+
+  -- Icon box
+  local iconBox = Instance.new("Frame", card)
+  iconBox.Size = UDim2.new(0, 54, 1, -12)
+  iconBox.Position = UDim2.new(0, 8, 0, 6)
+  iconBox.BackgroundColor3 = Color3.fromRGB(30, 15, 15)
+  iconBox.BorderSizePixel = 0
+  local ic = Instance.new("UICorner", iconBox)
+  ic.CornerRadius = UDim.new(0, 8)
+  local iconLabel = Instance.new("TextLabel", iconBox)
+  iconLabel.Size = UDim2.new(1,0,1,0)
+  iconLabel.BackgroundTransparency = 1
+  iconLabel.Text = item.icon or "🎁"
+  iconLabel.TextSize = 24
+  iconLabel.Font = Enum.Font.GothamBold
+  iconLabel.TextColor3 = TXT
+
+  -- Name
+  local nameLabel = Instance.new("TextLabel", card)
+  nameLabel.Size = UDim2.new(1, -160, 0, 22)
+  nameLabel.Position = UDim2.new(0, 70, 0, 10)
+  nameLabel.BackgroundTransparency = 1
+  nameLabel.Text = item.name or "Asset"
+  nameLabel.TextSize = 14
+  nameLabel.Font = Enum.Font.GothamBold
+  nameLabel.TextColor3 = TXT
+  nameLabel.TextXAlignment = Enum.TextXAlignment.Left
+  nameLabel.TextTruncate = Enum.TextTruncate.AtEnd
+
+  -- Description
+  local descLabel = Instance.new("TextLabel", card)
+  descLabel.Size = UDim2.new(1, -160, 0, 18)
+  descLabel.Position = UDim2.new(0, 70, 0, 34)
+  descLabel.BackgroundTransparency = 1
+  descLabel.Text = item.desc or "Alyxer Marketplace asset"
+  descLabel.TextSize = 11
+  descLabel.Font = Enum.Font.Gotham
+  descLabel.TextColor3 = TXT2
+  descLabel.TextXAlignment = Enum.TextXAlignment.Left
+  descLabel.TextTruncate = Enum.TextTruncate.AtEnd
+
+  -- Buy button
+  local buyBtn = Instance.new("TextButton", card)
+  buyBtn.Size = UDim2.new(0, 78, 0, 30)
+  buyBtn.Position = UDim2.new(1, -86, 0.5, -15)
+  buyBtn.BackgroundColor3 = RED
+  buyBtn.BorderSizePixel = 0
+  buyBtn.Font = Enum.Font.GothamBold
+  buyBtn.Text = item.price == 0 and "Free" or (item.price .. " R$")
+  buyBtn.TextSize = 12
+  buyBtn.TextColor3 = Color3.new(1,1,1)
+  local bc = Instance.new("UICorner", buyBtn)
+  bc.CornerRadius = UDim.new(0, 8)
+
+  buyBtn.MouseEnter:Connect(function()
+    TweenService:Create(buyBtn, TweenInfo.new(0.14), {BackgroundColor3 = RED2}):Play()
+  end)
+  buyBtn.MouseLeave:Connect(function()
+    TweenService:Create(buyBtn, TweenInfo.new(0.14), {BackgroundColor3 = RED}):Play()
+  end)
+  buyBtn.MouseButton1Click:Connect(function()
+    local orig = buyBtn.Text
+    buyBtn.Text = "..."
+    pcall(function() buyFunc:InvokeServer(item.id) end)
+    task.wait(0.8)
+    buyBtn.Text = orig
+  end)
+
+  return card
+end
+
+-- ── POPULATE SHOP ──────────────────────────────────────────────
+local function populateShop(items)
+  for _, child in ipairs(itemList:GetChildren()) do
+    if child:IsA("Frame") then child:Destroy() end
+  end
+  if not items or #items == 0 then
+    local empty = Instance.new("TextLabel", itemList)
+    empty.Name = "Empty"
+    empty.Size = UDim2.new(1, 0, 0, 80)
+    empty.BackgroundTransparency = 1
+    empty.Text = "No items yet.
+Configure gamepasses in AlyxerServer."
+    empty.TextSize = 12
+    empty.Font = Enum.Font.Gotham
+    empty.TextColor3 = TXT2
+    empty.TextWrapped = true
+    return
+  end
+  for i, item in ipairs(items) do
+    local card = buildCard(item)
+    card.Parent = itemList
+  end
+  itemList.CanvasSize = UDim2.new(0, 0, 0, #items * 82)
+end
+
+-- ── OPEN / CLOSE ───────────────────────────────────────────────
+local function openShop()
+  isOpen = true
+  shopPanel.Visible = true
+  shopPanel.Size = UDim2.new(0,380,0,0)
+  shopPanel.Position = UDim2.new(0.5,-190,0.5,0)
+  TweenService:Create(shopPanel, TweenInfo.new(0.38, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+    Size     = UDim2.new(0,380,0,480),
+    Position = UDim2.new(0.5,-190,0.5,-240),
+  }):Play()
+end
+
+local function closeShop()
+  isOpen = false
+  local t = TweenService:Create(shopPanel, TweenInfo.new(0.24, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+    Size     = UDim2.new(0,380,0,0),
+    Position = UDim2.new(0.5,-190,0.5,0),
+  })
+  t:Play()
+  t.Completed:Wait()
+  shopPanel.Visible = false
+end
+
+shopBtn.MouseButton1Click:Connect(function()
+  if isOpen then closeShop() else openShop() end
+end)
+closeBtn.MouseButton1Click:Connect(closeShop)
+
+-- ── EVENTS ─────────────────────────────────────────────────────
+if grantedEvent then
+  grantedEvent.OnClientEvent:Connect(function(gpId, assetName)
+    task.spawn(showToast, "✓ " .. (assetName or "Asset") .. " activated!")
+  end)
+end
+
+if shopEvent then
+  shopEvent.OnClientEvent:Connect(function(items)
+    populateShop(items)
+  end)
+end
+
+populateShop({})
+print("[Alyxer] Shop client ready. Click 🛒 to open.")
+]]></ProtectedString>
+</Properties>
+</Item>
+
+<Item class="ImageButton" referent="RBX33B8881EFD9041A9AE859764">
+<Properties>
+  <string name="Name">ShopButton</string>
+  <UDim2 name="AnchorPoint"><X>1</X><Y>1</Y></UDim2>
+  <UDim2 name="Position"><X><S>1</S><O>-14</O></X><Y><S>1</S><O>-14</O></Y></UDim2>
+  <UDim2 name="Size"><X><S>0</S><O>52</O></X><Y><S>0</S><O>52</O></Y></UDim2>
+  <Color3 name="BackgroundColor3"><R>0.878</R><G>0.208</G><B>0.208</B></Color3>
+  <int name="BorderSizePixel">0</int>
+  <bool name="Active">true</bool>
+</Properties>
+<Item class="UICorner" referent="RBXEAD0E0EEABE846678E9C7E26">
+<Properties><UDim name="CornerRadius"><S>0.3</S><O>0</O></UDim></Properties>
+</Item>
+<Item class="TextLabel" referent="RBX9ACA09C59C244D16B2FE9DA0">
+<Properties>
+  <string name="Name">Icon</string>
+  <UDim2 name="Size"><X><S>1</S><O>0</O></X><Y><S>1</S><O>0</O></Y></UDim2>
+  <float name="BackgroundTransparency">1</float>
+  <string name="Font">GothamBold</string>
+  <string name="Text">🛒</string>
+  <Color3 name="TextColor3"><R>1</R><G>1</G><B>1</B></Color3>
+  <float name="TextSize">26</float>
+</Properties>
+</Item>
+</Item>
+
+<Item class="Frame" referent="RBX72E8C71D81A64E2598E85895">
+<Properties>
+  <string name="Name">ShopPanel</string>
+  <UDim2 name="AnchorPoint"><X>0.5</X><Y>0.5</Y></UDim2>
+  <UDim2 name="Position"><X><S>0.5</S><O>0</O></X><Y><S>0.5</S><O>0</O></Y></UDim2>
+  <UDim2 name="Size"><X><S>0</S><O>380</O></X><Y><S>0</S><O>480</O></Y></UDim2>
+  <Color3 name="BackgroundColor3"><R>0.063</R><G>0.063</G><B>0.078</B></Color3>
+  <int name="BorderSizePixel">0</int>
+  <bool name="Visible">false</bool>
+  <int name="ZIndex">10</int>
+</Properties>
+<Item class="UICorner" referent="RBX7F6DB2C941334A48BDA469F9">
+<Properties><UDim name="CornerRadius"><S>0</S><O>12</O></UDim></Properties>
+</Item>
+<Item class="UIStroke" referent="RBXB8BF978D165F4566B02B7254">
+<Properties>
+  <Color3 name="Color"><R>0.14</R><G>0.14</G><B>0.18</B></Color3>
+  <float name="Thickness">1.5</float>
+</Properties>
+</Item>
+<Item class="Frame" referent="RBXE410AB25834D484F88F15F4C">
+<Properties>
+  <string name="Name">Header</string>
+  <UDim2 name="Size"><X><S>1</S><O>0</O></X><Y><S>0</S><O>52</O></Y></UDim2>
+  <Color3 name="BackgroundColor3"><R>0.878</R><G>0.208</G><B>0.208</B></Color3>
+  <int name="BorderSizePixel">0</int>
+  <int name="ZIndex">11</int>
+</Properties>
+<Item class="UICorner" referent="RBX5409671B12024E82A8F692B8">
+<Properties><UDim name="CornerRadius"><S>0</S><O>12</O></UDim></Properties>
+</Item>
+<Item class="TextLabel" referent="RBX33142FAE2D9D4C80AAE01A7A">
+<Properties>
+  <string name="Name">Title</string>
+  <UDim2 name="Position"><X><S>0</S><O>16</O></X><Y><S>0</S><O>0</O></Y></UDim2>
+  <UDim2 name="Size"><X><S>1</S><O>-60</O></X><Y><S>1</S><O>0</O></Y></UDim2>
+  <float name="BackgroundTransparency">1</float>
+  <string name="Font">GothamBold</string>
+  <string name="Text">🛒  Alyxer Shop</string>
+  <Color3 name="TextColor3"><R>1</R><G>1</G><B>1</B></Color3>
+  <float name="TextSize">17</float>
+  <token name="TextXAlignment">0</token>
+  <int name="ZIndex">12</int>
+</Properties>
+</Item>
+<Item class="TextButton" referent="RBX2D11624104984C49BB493400">
+<Properties>
+  <string name="Name">CloseBtn</string>
+  <UDim2 name="AnchorPoint"><X>1</X><Y>0.5</Y></UDim2>
+  <UDim2 name="Position"><X><S>1</S><O>-10</O></X><Y><S>0.5</S><O>0</O></Y></UDim2>
+  <UDim2 name="Size"><X><S>0</S><O>30</O></X><Y><S>0</S><O>30</O></Y></UDim2>
+  <Color3 name="BackgroundColor3"><R>0.2</R><G>0.05</G><B>0.05</B></Color3>
+  <int name="BorderSizePixel">0</int>
+  <string name="Font">GothamBold</string>
+  <string name="Text">✕</string>
+  <Color3 name="TextColor3"><R>1</R><G>1</G><B>1</B></Color3>
+  <float name="TextSize">14</float>
+  <int name="ZIndex">12</int>
+</Properties>
+<Item class="UICorner" referent="RBXE78BD84D5980446FBEB2C882">
+<Properties><UDim name="CornerRadius"><S>0</S><O>8</O></UDim></Properties>
+</Item>
+</Item>
+</Item>
+<Item class="TextLabel" referent="RBX5B521C8BBEE14C9EB0176BBF">
+<Properties>
+  <string name="Name">Subtitle</string>
+  <UDim2 name="Position"><X><S>0</S><O>0</O></X><Y><S>0</S><O>52</O></Y></UDim2>
+  <UDim2 name="Size"><X><S>1</S><O>0</O></X><Y><S>0</S><O>32</O></Y></UDim2>
+  <float name="BackgroundTransparency">1</float>
+  <string name="Font">Gotham</string>
+  <string name="Text">Powered by Alyxer Marketplace</string>
+  <Color3 name="TextColor3"><R>0.38</R><G>0.38</G><B>0.48</B></Color3>
+  <float name="TextSize">11</float>
+  <int name="ZIndex">11</int>
+</Properties>
+</Item>
+<Item class="ScrollingFrame" referent="RBX862F375422824D3B8556B977">
+<Properties>
+  <string name="Name">ItemList</string>
+  <UDim2 name="Position"><X><S>0</S><O>10</O></X><Y><S>0</S><O>88</O></Y></UDim2>
+  <UDim2 name="Size"><X><S>1</S><O>-20</O></X><Y><S>1</S><O>-136</O></Y></UDim2>
+  <float name="BackgroundTransparency">1</float>
+  <int name="BorderSizePixel">0</int>
+  <float name="ScrollBarImageTransparency">0.7</float>
+  <int name="ScrollBarThickness">3</int>
+  <int name="ZIndex">11</int>
+</Properties>
+<Item class="UIListLayout" referent="RBX5DEB143F751442C3A9CEEBAA">
+<Properties>
+  <token name="FillDirection">1</token>
+  <UDim name="Padding"><S>0</S><O>6</O></UDim>
+  <token name="SortOrder">2</token>
+</Properties>
+</Item>
+</Item>
+<Item class="TextButton" referent="RBX0873B190C8154FD0954BFC75">
+<Properties>
+  <string name="Name">FooterLink</string>
+  <UDim2 name="Position"><X><S>0</S><O>0</O></X><Y><S>1</S><O>-44</O></Y></UDim2>
+  <UDim2 name="Size"><X><S>1</S><O>0</O></X><Y><S>0</S><O>44</O></Y></UDim2>
+  <Color3 name="BackgroundColor3"><R>0.055</R><G>0.055</G><B>0.068</B></Color3>
+  <int name="BorderSizePixel">0</int>
+  <string name="Font">Gotham</string>
+  <string name="Text">Browse more assets at  alyxer.xyz  →</string>
+  <Color3 name="TextColor3"><R>0.878</R><G>0.208</G><B>0.208</B></Color3>
+  <float name="TextSize">12</float>
+  <int name="ZIndex">11</int>
+</Properties>
+</Item>
+</Item>
+
+<Item class="Frame" referent="RBX1DEED9DF0DCC4F13AD2C0DB6">
+<Properties>
+  <string name="Name">AlyxerToast</string>
+  <UDim2 name="AnchorPoint"><X>0.5</X><Y>0</Y></UDim2>
+  <UDim2 name="Position"><X><S>0.5</S><O>0</O></X><Y><S>0</S><O>-80</O></Y></UDim2>
+  <UDim2 name="Size"><X><S>0</S><O>340</O></X><Y><S>0</S><O>52</O></Y></UDim2>
+  <Color3 name="BackgroundColor3"><R>0.07</R><G>0.07</G><B>0.09</B></Color3>
+  <int name="BorderSizePixel">0</int>
+  <bool name="Visible">false</bool>
+  <int name="ZIndex">20</int>
+</Properties>
+<Item class="UICorner" referent="RBXACA3FB24E0544059AB353C55">
+<Properties><UDim name="CornerRadius"><S>0</S><O>10</O></UDim></Properties>
+</Item>
+<Item class="UIStroke" referent="RBX3FE988359A7742A8BB2F33E5">
+<Properties>
+  <Color3 name="Color"><R>0.878</R><G>0.208</G><B>0.208</B></Color3>
+  <float name="Thickness">1.5</float>
+</Properties>
+</Item>
+<Item class="TextLabel" referent="RBX7B4AB1D7E39E4210A0A8A4EB">
+<Properties>
+  <string name="Name">ToastLabel</string>
+  <UDim2 name="Size"><X><S>1</S><O>0</O></X><Y><S>1</S><O>0</O></Y></UDim2>
+  <float name="BackgroundTransparency">1</float>
+  <string name="Font">GothamBold</string>
+  <string name="Text">✓ Access granted!</string>
+  <Color3 name="TextColor3"><R>1</R><G>1</G><B>1</B></Color3>
+  <float name="TextSize">15</float>
+  <int name="ZIndex">21</int>
+</Properties>
+</Item>
+</Item>
+
+</Item>
+</Item>
+
+<Item class="Workspace" referent="RBX0A25ED83722F4A76AAA09D35">
+<Properties>
+  <string name="Name">Workspace</string>
+  <bool name="StreamingEnabled">false</bool>
+</Properties>
+<Item class="SpawnLocation" referent="RBX049C46FE5F494C9788C598E2">
+<Properties>
+  <string name="Name">SpawnLocation</string>
+  <CoordinateFrame name="CFrame"><X>0</X><Y>0.6</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+  <Vector3 name="Size"><X>6</X><Y>1.2</Y><Z>6</Z></Vector3>
+</Properties>
+</Item>
+</Item>
+
+<Item class="Lighting" referent="RBXB8A82D5BD6B34915900A94D6">
+<Properties>
+  <string name="Name">Lighting</string>
+  <float name="Brightness">2</float>
+  <bool name="GlobalShadows">true</bool>
+  <token name="Technology">4</token>
+</Properties>
+</Item>
+
+<Item class="StarterPlayer" referent="RBX4034A977DF484CCA9C9A7F3C">
+<Properties><string name="Name">StarterPlayer</string></Properties>
+<Item class="StarterPlayerScripts" referent="RBX4B02A8A6B6BD441CBEF5F35D">
+<Properties><string name="Name">StarterPlayerScripts</string></Properties>
+</Item>
+</Item>
+
+<Item class="Teams" referent="RBXDF480B80762C46F786BA406A">
+<Properties><string name="Name">Teams</string></Properties>
+</Item>
+<Item class="SoundService" referent="RBXDD22FD07B44040A4AC0286EB">
+<Properties><string name="Name">SoundService</string><bool name="RespectFilteringEnabled">true</bool></Properties>
+</Item>
+
+</Item>
+</roblox>

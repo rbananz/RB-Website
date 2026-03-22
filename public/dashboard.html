@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Alyxer Studios — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="/shared.css"/>
+</head>
+<body><nav class="topbar">
+  <a class="t-logo" href="/index.html">
+    <img src="/uploads/alyxer-logo.png" style="width:22px;height:22px;border-radius:5px;object-fit:cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt=""/>
+    <div class="t-logo-mark" style="display:none">A</div>
+    <span class="t-logo-name" data-store-name>Alyxer Studios</span>
+  </a>
+  <div class="t-sep"></div>
+  <div class="t-nav">
+    <a class="ni " href="/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="ni-label">Market</span></a>
+    <a class="ni active" href="/dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span class="ni-label">Dashboard</span></a>
+    <a class="ni " href="/inventory.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg><span class="ni-label">Inventory</span></a>
+    <a class="ni " href="/community.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span class="ni-label">Community</span></a>
+    <a class="ni " href="/messages.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="ni-label">Messages</span></a>
+    <a class="ni " href="/search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="ni-label">Search</span></a>
+  </div>
+  <div class="t-right">
+    <a class="ni" href="/cart.html" id="nav-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></a>
+    <a class="ni" href="/notifications.html" id="nav-notif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><div class="dot"></div></a>
+    <a class="ni" href="/settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></a>
+    <div class="t-sep"></div>
+    <a class="t-avatar" href="/profile.html" id="nav-av">AX</a>
+  </div>
+</nav>
+<div class="main" style="padding-bottom:72px">
+  <div class="content">
+    <div class="page-header fade-up">
+      <div class="ph-row">
+        <div><div class="ph-eyebrow">Overview</div><h1>Dashboard</h1></div>
+        <div style="display:flex;gap:8px">
+          <span id="admin-upload-btn"></span>
+          <a href="/index.html" class="btn btn-primary btn-sm">Browse Market</a>
+        </div>
+      </div>
+      <p id="dash-sub" style="color:var(--t3);font-size:13px;margin-top:4px">Loading your overview…</p>
+    </div>
+
+    <div style="padding-top:24px;display:flex;flex-direction:column;gap:20px">
+      <div class="stat-grid">
+        <div class="stat-card red fade-up">
+          <div class="stat-top"><div class="stat-icon" style="background:var(--red-d)">📦</div><span class="stat-trend up" id="tr-assets"></span></div>
+          <div class="stat-val" id="dash-assets">—</div>
+          <div class="stat-lbl">Assets Owned</div>
+        </div>
+        <div class="stat-card green fade-up-1">
+          <div class="stat-top"><div class="stat-icon" style="background:var(--green-d)">❤️</div></div>
+          <div class="stat-val" id="dash-wl">—</div>
+          <div class="stat-lbl">Wishlist</div>
+        </div>
+        <div class="stat-card gold fade-up-2">
+          <div class="stat-top"><div class="stat-icon" style="background:var(--gold-d)">🔔</div><span class="stat-trend up" id="tr-notif" style="display:none;background:var(--red-d);color:var(--red-s)">New</span></div>
+          <div class="stat-val" id="dash-notif">—</div>
+          <div class="stat-lbl">Notifications</div>
+        </div>
+        <div class="stat-card blue fade-up-3">
+          <div class="stat-top"><div class="stat-icon" style="background:var(--blue-d)">🛒</div></div>
+          <div class="stat-val" id="dash-cart">—</div>
+          <div class="stat-lbl">In Cart</div>
+        </div>
+      </div>
+        <a href="/inventory.html" class="btn btn-ghost btn-sm" style="white-space:nowrap">Open Studio →</a>
+      </div>
+
+      <div class="two-col" style="align-items:start">
+        <div class="card fade-up-1">
+          <div class="section-header"><div class="section-label">Recent Activity</div><a href="/notifications.html" class="btn btn-ghost btn-xs">All</a></div>
+          <div id="activity-list"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card fade-up-2">
+            <div class="section-label" style="margin-bottom:12px">Quick Access</div>
+            <div class="quick-grid">
+              <a class="quick-item" href="/index.html"><div class="quick-ico">🏪</div><div class="quick-lbl">Market</div></a>
+              <a class="quick-item" href="/inventory.html"><div class="quick-ico">📦</div><div class="quick-lbl">Inventory</div></a>
+              <a class="quick-item" href="/cart.html"><div class="quick-ico">🛒</div><div class="quick-lbl">Cart</div></a>
+              <a class="quick-item" href="/community.html"><div class="quick-ico">👥</div><div class="quick-lbl">Community</div></a>
+              <a class="quick-item" href="/messages.html"><div class="quick-ico">💬</div><div class="quick-lbl">Messages</div></a>
+              <a class="quick-item" href="/community.html"><div class="quick-ico">💬</div><div class="quick-lbl">Posts</div></a>
+              <a class="quick-item" href="/settings.html"><div class="quick-ico">⚙️</div><div class="quick-lbl">Settings</div></a>
+              <a class="quick-item" href="/profile.html"><div class="quick-ico">👤</div><div class="quick-lbl">Profile</div></a>
+            </div>
+          </div>
+          <div class="card fade-up-3">
+            <div class="section-header"><div class="section-label">Recommended</div><a href="/index.html" class="btn btn-ghost btn-xs">All</a></div>
+            <div id="dash-recommended"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<nav class="mobile-nav">
+  <a href="/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Market</a>
+  <a href="/dashboard.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Home</a>
+  <a href="/messages.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Messages</a>
+  <a href="/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>Profile</a>
+</nav>
+<script src="/api.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const user = await Alyxer.init(true);
+  if (!user) return;
+  const nav = document.getElementById('nav-av');
+  if (user.avatar) nav.innerHTML = `<img src="${user.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:6px"/>`;
+  const adminBtn=document.getElementById('admin-upload-btn');
+  if(user.is_admin&&adminBtn){adminBtn.innerHTML='<button class="btn btn-ghost btn-sm" onclick="Alyxer.openUploadModal()">📤 Upload Asset</button>';}
+  document.getElementById('dash-sub').textContent = `Welcome back, ${user.username}. Here's your marketplace overview.`;
+  try {
+    const [inv, wl, notifs, cart, assets] = await Promise.all([
+      Alyxer.get('/api/inventory'), Alyxer.get('/api/wishlist'),
+      Alyxer.get('/api/notifications'), Alyxer.get('/api/cart'),
+      Alyxer.get('/api/assets'),
+    ]);
+    document.getElementById('dash-assets').textContent = inv.length;
+    document.getElementById('dash-wl').textContent     = wl.length;
+    document.getElementById('dash-cart').textContent   = (cart.items||cart||[]).length;
+    const unread = notifs.filter ? notifs.filter(n=>!n.read).length : (notifs.unread||0);
+    const notifArr = notifs.notifs || notifs || [];
+    document.getElementById('dash-notif').textContent = unread;
+    if (unread > 0) { const b=document.getElementById('tr-notif'); b.style.display=''; b.textContent=unread+' New'; }
+    const ICONS  = {sale:'💰',purchase:'📦',approved:'✅',rejected:'❌',system:'🔔',asset_pending:'⏳'};
+    const COLORS = {sale:'var(--gold-d)',purchase:'var(--blue-d)',approved:'var(--green-d)',rejected:'var(--red-d)',system:'var(--red-d)',asset_pending:'var(--gold-d)'};
+    const recent = notifArr.slice(0,5);
+    document.getElementById('activity-list').innerHTML = recent.length
+      ? recent.map(n=>`<div class="act-item"><div class="act-icon" style="background:${COLORS[n.type]||COLORS.system}">${ICONS[n.type]||'🔔'}</div><div class="act-body"><div class="act-title">${n.title}</div><div class="act-sub">${(n.message||'').slice(0,55)}${(n.message||'').length>55?'…':''}</div></div></div>`).join('')
+      : '<div class="empty" style="padding:24px 0"><div class="empty-ico">🔔</div><div class="empty-t">No activity yet</div></div>';
+    const notOwned = assets.filter(a=>!a.owned).slice(0,3);
+    document.getElementById('dash-recommended').innerHTML = notOwned.length
+      ? notOwned.map(a=>`<div class="act-item" style="cursor:pointer" onclick="Alyxer.openAsset(${a.id})"><div class="act-icon" style="background:var(--s2);font-size:18px">${{script:'⚙️',ui:'🎨',map:'🗺️',model:'🧊',gfx:'💥',other:'📦'}[a.type]||'📦'}</div><div class="act-body"><div class="act-title">${a.title}</div><div class="act-sub">Alyxer Studios</div></div><div class="act-val" style="color:${a.price===0?'var(--green)':'var(--t1)'}">${a.price===0?'Free':a.price.toLocaleString()+' R$'}</div></div>`).join('')
+      : '<div class="empty" style="padding:16px 0"><div class="empty-s">No assets available</div></div>';
+  } catch(e) { console.error(e); }
+});
+</script>
+</body></html>

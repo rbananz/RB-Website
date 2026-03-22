@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Alyxer Studios — Messages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="/shared.css"/>
+<style>
+body{overflow:hidden}
+.messages-layout{display:grid;grid-template-columns:256px 1fr;height:calc(100vh - 52px);overflow:hidden}
+.convo-list{background:var(--surface);border-right:1px solid var(--b1);display:flex;flex-direction:column;overflow:hidden}
+.convo-search{padding:10px;border-bottom:1px solid var(--b1);flex-shrink:0}
+.convo-items{flex:1;overflow-y:auto}
+.convo-item{display:flex;align-items:center;gap:9px;padding:10px 12px;cursor:pointer;transition:background .15s;border-bottom:1px solid var(--b1);flex-shrink:0}
+.convo-item:hover{background:var(--s2)}
+.convo-item.active{background:var(--red-d);border-right:2px solid var(--red)}
+.convo-av{width:32px;height:32px;border-radius:9px;background:var(--s3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;overflow:hidden}
+.convo-info{flex:1;min-width:0}
+.convo-name{font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:2px}
+.convo-last{font-size:10.5px;color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-area{display:flex;flex-direction:column;overflow:hidden}
+.chat-header{padding:12px 16px;border-bottom:1px solid var(--b1);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.chat-header-av{width:30px;height:30px;border-radius:8px;background:var(--s3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.chat-header-name{font-size:13.5px;font-weight:600}
+#msgs{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.msg{display:flex;align-items:flex-end;gap:7px;max-width:74%;animation:fadeUp .18s ease}
+.msg.mine{align-self:flex-end;flex-direction:row-reverse}
+.msg.theirs{align-self:flex-start}
+.msg-av{width:22px;height:22px;border-radius:6px;background:var(--s3);display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;flex-shrink:0;overflow:hidden}
+.msg-bubble{padding:8px 12px;border-radius:12px;font-size:12.5px;line-height:1.55;word-break:break-word}
+.msg.mine .msg-bubble{background:var(--red);color:#fff;border-radius:12px 12px 2px 12px}
+.msg.theirs .msg-bubble{background:var(--s3);border-radius:12px 12px 12px 2px}
+.chat-input-wrap{padding:12px 14px;border-top:1px solid var(--b1);display:flex;gap:8px;flex-shrink:0}
+#chat-in{flex:1;background:var(--s2);border:1px solid var(--b2);border-radius:var(--r2);padding:9px 12px;color:var(--t1);font-size:13px;outline:none;transition:border .15s;resize:none;max-height:100px;font-family:inherit}
+#chat-in:focus{border-color:rgba(224,53,53,.35)}
+@media(max-width:640px){.messages-layout{grid-template-columns:1fr}.convo-list{display:none}}
+</style>
+</head>
+<body><nav class="topbar">
+  <a class="t-logo" href="/index.html">
+    <img src="/uploads/alyxer-logo.png" style="width:22px;height:22px;border-radius:5px;object-fit:cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt=""/>
+    <div class="t-logo-mark" style="display:none">A</div>
+    <span class="t-logo-name" data-store-name>Alyxer Studios</span>
+  </a>
+  <div class="t-sep"></div>
+  <div class="t-nav">
+    <a class="ni " href="/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="ni-label">Market</span></a>
+    <a class="ni " href="/dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span class="ni-label">Dashboard</span></a>
+    <a class="ni " href="/inventory.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg><span class="ni-label">Inventory</span></a>
+    <a class="ni " href="/community.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span class="ni-label">Community</span></a>
+    <a class="ni active" href="/messages.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="ni-label">Messages</span></a>
+    <a class="ni " href="/search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="ni-label">Search</span></a>
+  </div>
+  <div class="t-right">
+    <a class="ni" href="/cart.html" id="nav-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></a>
+    <a class="ni" href="/notifications.html" id="nav-notif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><div class="dot"></div></a>
+    <a class="ni" href="/settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></a>
+    <div class="t-sep"></div>
+    <a class="t-avatar" href="/profile.html" id="nav-av">AX</a>
+  </div>
+</nav>
+<div class="main" style="padding:0;overflow:hidden">
+  <div class="messages-layout">
+    <div class="convo-list">
+      <div class="convo-search">
+        <input class="form-input" id="convo-search" placeholder="Search conversations…" style="font-size:12px" oninput="filterConvos(this.value)"/>
+      </div>
+      <div class="convo-items" id="convo-items">
+        <div style="padding:20px;text-align:center;color:var(--t3);font-size:12px">Loading…</div>
+      </div>
+    </div>
+    <div class="chat-area">
+      <div class="chat-header" id="chat-header">
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--t3);font-size:12px;gap:6px;padding:20px">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:.3"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          Select a conversation
+        </div>
+      </div>
+      <div id="msgs"></div>
+      <div class="chat-input-wrap">
+        <textarea id="chat-in" rows="1" placeholder="Type a message…" onkeydown="handleKey(event)"></textarea>
+        <button class="btn btn-primary btn-sm" onclick="sendMsg()" style="flex-shrink:0">Send</button>
+      </div>
+    </div>
+  </div>
+</div>
+<nav class="mobile-nav">
+  <a href="/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Market</a>
+  <a href="/dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Home</a>
+  <a href="/messages.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Messages</a>
+  <a href="/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>Profile</a>
+</nav>
+<script src="/api.js"></script>
+<script>
+let _user=null, _convos=[], _current=null;
+document.addEventListener('DOMContentLoaded', async()=>{
+  _user=await Alyxer.init(true); if(!_user) return;
+  const nav=document.getElementById('nav-av');
+  if(_user.avatar) nav.innerHTML=`<img src="${_user.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:6px"/>`;
+  loadConvos();
+});
+async function loadConvos(){
+  try{
+    _convos=await Alyxer.get('/api/messages');
+    renderConvos(_convos);
+  }catch(e){}
+}
+function renderConvos(list){
+  const el=document.getElementById('convo-items');
+  if(!list.length){el.innerHTML='<div style="padding:24px;text-align:center;color:var(--t3);font-size:12px">No conversations yet</div>';return;}
+  el.innerHTML=list.map(c=>{
+    const avHtml=c.avatar?`<img src="${c.avatar}" style="width:100%;height:100%;object-fit:cover"/>`:(c.username||'?')[0].toUpperCase();
+    return `<div class="convo-item ${_current===c.user_id?'active':''}" onclick="openConvo(${c.user_id},'${c.username||'User'}')">
+      <div class="convo-av" style="background:var(--s3);color:var(--t1)">${avHtml}</div>
+      <div class="convo-info">
+        <div class="convo-name">${c.username||'User'}</div>
+        <div class="convo-last">${(c.last_message||'').slice(0,40)}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function filterConvos(q){
+  renderConvos(q?_convos.filter(c=>(c.username||'').toLowerCase().includes(q.toLowerCase())):_convos);
+}
+async function openConvo(userId, name){
+  _current=userId;
+  document.getElementById('chat-header').innerHTML=`
+    <div class="chat-header-av" style="background:var(--red-d);color:var(--red-s)">${name[0].toUpperCase()}</div>
+    <div class="chat-header-name">${name}</div>`;
+  renderConvos(_convos);
+  try{
+    const msgs=await Alyxer.get(`/api/messages/${userId}`);
+    const el=document.getElementById('msgs');
+    const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    el.innerHTML=msgs.map(m=>{
+      const mine=m.sender_id===_user.id;
+      return `<div class="msg ${mine?'mine':'theirs'}">
+        <div class="msg-av" style="background:${mine?'var(--red-d)':'var(--s3)'};color:${mine?'var(--red-s)':'var(--t1)'}">${mine?(_user.username||'?')[0]:m.sender_name?.[0]||'?'}</div>
+        <div class="msg-bubble">${esc(m.content||'')}</div>
+      </div>`;
+    }).join('');
+    el.scrollTop=el.scrollHeight;
+  }catch(e){}
+}
+async function sendMsg(){
+  const txt=document.getElementById('chat-in').value.trim();
+  if(!txt||!_current) return;
+  document.getElementById('chat-in').value='';
+  try{
+    await Alyxer.post(`/api/messages/${_current}`,{content:txt});
+    openConvo(_current, document.querySelector('.chat-header-name')?.textContent||'User');
+  }catch(e){Alyxer.toast(e.message,'error');}
+}
+function handleKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();}}
+</script>
+</body></html>

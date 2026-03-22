@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Alyxer Studios — Terms of Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/shared.css"/>
+<style>
+body{font-family:'Sora',sans-serif}
+.doc-layout{display:grid;grid-template-columns:220px 1fr;gap:32px;max-width:960px;margin:0 auto;padding:40px 24px 80px;align-items:start}
+.doc-nav{position:sticky;top:calc(52px + 24px);background:var(--surface);border:1px solid var(--b1);border-radius:14px;padding:14px;animation:fadeUp .3s ease both}
+.doc-nav-title{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-bottom:10px;padding:0 6px}
+.doc-nav-item{display:block;padding:7px 10px;border-radius:8px;font-size:12px;color:var(--t2);text-decoration:none;transition:all .15s;border:1px solid transparent}
+.doc-nav-item:hover{background:var(--s2);color:var(--t1)}
+.doc-nav-item.active{background:var(--red-d);border-color:rgba(224,53,53,.15);color:var(--red-s)}
+.doc-content{animation:fadeUp .3s ease both}
+.doc-header{margin-bottom:36px;padding-bottom:24px;border-bottom:1px solid var(--b1)}
+.doc-eyebrow{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red-s);margin-bottom:10px}
+.doc-title{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
+.doc-meta{font-size:12px;color:var(--t3);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.doc-version{background:var(--s2);border:1px solid var(--b1);border-radius:5px;padding:2px 8px;font-family:'JetBrains Mono',monospace;font-size:11px}
+.doc-summary{background:var(--s2);border:1px solid var(--b1);border-radius:12px;padding:16px 18px;margin-bottom:28px}
+.doc-summary-title{font-size:11px;font-weight:700;color:var(--t2);margin-bottom:8px;letter-spacing:.04em}
+.doc-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.doc-summary-item{display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--t2);line-height:1.5}
+.doc-summary-item svg{flex-shrink:0;margin-top:1px;color:var(--green)}
+.doc-section{margin-bottom:36px;scroll-margin-top:80px}
+.doc-section h2{font-size:16px;font-weight:700;letter-spacing:-.01em;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.doc-section h2 .sec-num{width:26px;height:26px;border-radius:7px;background:var(--red-d);border:1px solid rgba(224,53,53,.15);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--red-s);flex-shrink:0;font-family:'JetBrains Mono',monospace}
+.doc-section p{font-size:13.5px;color:var(--t2);line-height:1.85;margin-bottom:10px}
+.doc-section ul,.doc-section ol{padding-left:0;margin-bottom:12px;list-style:none;display:flex;flex-direction:column;gap:6px}
+.doc-section ul li,.doc-section ol li{font-size:13.5px;color:var(--t2);line-height:1.7;padding:8px 12px;background:var(--s2);border-radius:8px;display:flex;align-items:flex-start;gap:8px}
+.doc-section ul li::before{content:'→';color:var(--red-s);flex-shrink:0;font-size:12px;margin-top:2px}
+.doc-section ol{counter-reset:li}
+.doc-section ol li{counter-increment:li}
+.doc-section ol li::before{content:counter(li);background:var(--red-d);color:var(--red-s);width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px}
+.alert-box{border-radius:12px;padding:14px 16px;margin-bottom:20px;display:flex;align-items:flex-start;gap:10px}
+.alert-box.warning{background:rgba(240,164,41,.08);border:1px solid rgba(240,164,41,.2)}
+.alert-box.info{background:var(--blue-d);border:1px solid rgba(77,168,255,.2)}
+.alert-box.danger{background:var(--red-d);border:1px solid rgba(224,53,53,.2)}
+.alert-box svg{flex-shrink:0;margin-top:1px}
+.alert-box p{font-size:13px;margin:0;line-height:1.6}
+.alert-box.warning p{color:var(--gold)}
+.alert-box.info p{color:var(--blue)}
+.alert-box.danger p{color:var(--red-s)}
+.table-wrap{overflow-x:auto;margin-bottom:14px}
+.doc-table{width:100%;border-collapse:collapse}
+.doc-table th{font-size:10.5px;font-weight:700;text-align:left;padding:9px 12px;background:var(--s2);color:var(--t3);border-bottom:1px solid var(--b1);letter-spacing:.06em;text-transform:uppercase}
+.doc-table th:first-child{border-radius:8px 0 0 0}
+.doc-table th:last-child{border-radius:0 8px 0 0}
+.doc-table td{font-size:12.5px;color:var(--t2);padding:10px 12px;border-bottom:1px solid var(--b1);line-height:1.6;vertical-align:top}
+.doc-table tr:last-child td{border-bottom:none}
+.doc-table tr:hover td{background:var(--s2)}
+.doc-footer{padding-top:24px;border-top:1px solid var(--b1);display:flex;gap:14px;font-size:12px;color:var(--t3);flex-wrap:wrap}
+.doc-footer a{color:var(--t2);text-decoration:none;transition:color .15s}
+.doc-footer a:hover{color:var(--t1)}
+@media(max-width:768px){.doc-layout{grid-template-columns:1fr}.doc-nav{display:none}.doc-summary-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <a class="t-logo" href="/index.html">
+    <img src="/uploads/alyxer-logo.png" style="width:22px;height:22px;border-radius:5px;object-fit:cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt=""/>
+    <div class="t-logo-mark" style="display:none">A</div>
+    <span class="t-logo-name" data-store-name>Alyxer Studios</span>
+  </a>
+  <div class="t-sep"></div>
+  <div class="t-right">
+    <a href="/privacy.html" class="btn btn-ghost btn-sm">Privacy Policy</a>
+    <a href="/login.html" class="btn btn-primary btn-sm">Sign In</a>
+  </div>
+</nav>
+
+<div class="doc-layout">
+  <!-- NAV -->
+  <div class="doc-nav">
+    <div class="doc-nav-title">Contents</div>
+    <a class="doc-nav-item active" href="#overview" onclick="setActive(this)">Overview</a>
+    <a class="doc-nav-item" href="#eligibility" onclick="setActive(this)">1. Eligibility</a>
+    <a class="doc-nav-item" href="#accounts" onclick="setActive(this)">2. Accounts</a>
+    <a class="doc-nav-item" href="#sellers" onclick="setActive(this)">3. Seller Rules</a>
+    <a class="doc-nav-item" href="#buyers" onclick="setActive(this)">4. Buyer Rules</a>
+    <a class="doc-nav-item" href="#prohibited" onclick="setActive(this)">5. Prohibited Content</a>
+    <a class="doc-nav-item" href="#economy" onclick="setActive(this)">6. Economy & Fees</a>
+    <a class="doc-nav-item" href="#ip" onclick="setActive(this)">7. Intellectual Property</a>
+    <a class="doc-nav-item" href="#community" onclick="setActive(this)">8. Community</a>
+    <a class="doc-nav-item" href="#moderation" onclick="setActive(this)">9. Moderation</a>
+    <a class="doc-nav-item" href="#liability" onclick="setActive(this)">10. Liability</a>
+    <a class="doc-nav-item" href="#changes" onclick="setActive(this)">11. Changes</a>
+    <a class="doc-nav-item" href="#contact" onclick="setActive(this)">12. Contact</a>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="doc-content">
+    <div class="doc-header" id="overview">
+      <div class="doc-eyebrow">Legal Agreement</div>
+      <div class="doc-title">Terms of Service</div>
+      <div class="doc-meta">
+        <span>Last updated: <strong>March 2026</strong></span>
+        <span class="doc-version">v2.0</span>
+        <span>Effective immediately upon use</span>
+      </div>
+    </div>
+
+    <div class="alert-box warning">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--gold)"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <p><strong>Alyxer is an independent platform</strong> and is not affiliated with, endorsed by, or connected to Roblox Corporation. "Roblox" and related marks are trademarks of Roblox Corporation.</p>
+    </div>
+
+    <div class="doc-summary">
+      <div class="doc-summary-title">QUICK SUMMARY — What you need to know</div>
+      <div class="doc-summary-grid">
+        <div class="doc-summary-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          You own everything you upload — we just host it
+        </div>
+        <div class="doc-summary-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Buyers can't resell or redistribute your assets
+        </div>
+        <div class="doc-summary-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Malicious code = permanent ban, no exceptions
+        </div>
+        <div class="doc-summary-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Robux balance is non-refundable platform credit
+        </div>
+        <div class="doc-summary-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          You must be 13+ to use Alyxer
+        </div>
+        <div class="doc-summary-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          We can terminate accounts that break these rules
+        </div>
+      </div>
+    </div>
+
+    <div class="doc-section" id="eligibility">
+      <h2><span class="sec-num">01</span>Eligibility</h2>
+      <p>By accessing or using Alyxer, you confirm that:</p>
+      <ul>
+        <li>You are at least 13 years old (or the minimum age required in your jurisdiction)</li>
+        <li>If you are under 18, you have obtained parental or guardian consent</li>
+        <li>You have the legal capacity to enter into a binding agreement</li>
+        <li>You are not on any government list of prohibited or restricted parties</li>
+        <li>Your use complies with all laws in your country or region</li>
+      </ul>
+      <p>If you do not meet these requirements, you must not use Alyxer. We reserve the right to verify age and suspend accounts where eligibility cannot be confirmed.</p>
+    </div>
+
+    <div class="doc-section" id="accounts">
+      <h2><span class="sec-num">02</span>Accounts & Authentication</h2>
+      <p>Alyxer uses Discord OAuth2 for authentication. By signing in, you authorise us to access your Discord username, avatar, and email address.</p>
+      <ul>
+        <li>One account per person — operating multiple accounts is prohibited</li>
+        <li>Attempting to evade a ban via a new account results in permanent platform ban</li>
+        <li>You are responsible for all activity under your account</li>
+        <li>Your API key must be kept private — never share it publicly or embed it in client-side code</li>
+        <li>We may require re-authentication at any time for security purposes</li>
+      </ul>
+    </div>
+
+    <div class="doc-section" id="sellers">
+      <h2><span class="sec-num">03</span>Seller Rules</h2>
+      <p>By listing assets for sale on Alyxer, you make the following warranties and accept the following obligations:</p>
+      <ul>
+        <li>You own all rights to the assets you upload, or have explicit, documented permission to sell them</li>
+        <li>Assets must work as described — misleading descriptions constitute fraud</li>
+        <li>You must provide support for your assets for a reasonable period after sale</li>
+        <li>Assets must not have hidden functionality beyond what is described</li>
+        <li>You must not artificially inflate download counts, ratings, or reviews</li>
+        <li>You must not sell the same asset on multiple competing platforms without disclosing this</li>
+        <li>Price changes after a buyer's purchase do not entitle the buyer to a refund</li>
+      </ul>
+      <div class="alert-box danger">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--red-s)"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        <p>Selling stolen, backdoored, obfuscated-to-hide-malice, or otherwise fraudulent assets results in immediate permanent ban and may be reported to law enforcement.</p>
+      </div>
+    </div>
+
+    <div class="doc-section" id="buyers">
+      <h2><span class="sec-num">04</span>Buyer Rules</h2>
+      <ul>
+        <li>Assets purchased on Alyxer are licensed for your personal or commercial use only</li>
+        <li>Redistribution, reselling, or re-uploading purchased assets is strictly prohibited unless explicitly permitted by the seller in writing</li>
+        <li>Initiating fraudulent chargebacks or refund disputes will result in account suspension</li>
+        <li>You must not attempt to obtain assets through exploits, reverse engineering, or accessing any backend systems</li>
+        <li>Free assets are still subject to the seller's license — check each asset's listing for specific terms</li>
+      </ul>
+    </div>
+
+    <div class="doc-section" id="prohibited">
+      <h2><span class="sec-num">05</span>Prohibited Content</h2>
+      <p>The following content is <strong>strictly prohibited</strong> on Alyxer with zero tolerance:</p>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <tr><th>Category</th><th>Examples</th><th>Consequence</th></tr>
+          <tr><td>Malicious code</td><td>Backdoors, exploits, account stealers, keyloggers</td><td>Permanent ban + report</td></tr>
+          <tr><td>CSAM / minor exploitation</td><td>Any content sexualising minors</td><td>Permanent ban + law enforcement</td></tr>
+          <tr><td>Hate speech</td><td>Content targeting race, religion, gender, sexuality</td><td>Permanent ban</td></tr>
+          <tr><td>IP infringement</td><td>Reuploading others' paid assets, using copyrighted material without permission</td><td>Takedown + ban</td></tr>
+          <tr><td>Scams / fraud</td><td>Fake assets, misleading descriptions, price manipulation</td><td>Permanent ban + report</td></tr>
+          <tr><td>Roblox ToS violations</td><td>Scripts that allow cheating, exploiting games, or bypassing Roblox moderation</td><td>Takedown + ban</td></tr>
+          <tr><td>Spam</td><td>Repeated identical posts, fake reviews, flooding community</td><td>Temporary or permanent ban</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="doc-section" id="economy">
+      <h2><span class="sec-num">06</span>Economy & Fees</h2>
+      <p>Alyxer operates an internal Robux-based economy for transactions on the platform.</p>
+      <ul>
+        <li>Robux credits on Alyxer are a platform currency — they have no monetary value outside the platform</li>
+        <li>Alyxer charges a platform fee on all paid transactions (fee displayed at checkout)</li>
+        <li>Robux balances are non-transferable between accounts</li>
+        <li>Balances are forfeited upon account termination for ToS violations</li>
+        <li>We reserve the right to adjust pricing structures, platform fees, and economy rules</li>
+        <li>Attempting to manipulate the economy (self-purchasing, fake transactions, etc.) will result in a permanent ban</li>
+      </ul>
+      <div class="alert-box info">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--blue)"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <p>Platform Robux are not real Robux from Roblox Corporation. They are an internal accounting unit used to price and track transactions on Alyxer only.</p>
+      </div>
+    </div>
+
+    <div class="doc-section" id="ip">
+      <h2><span class="sec-num">07</span>Intellectual Property</h2>
+      <p>You retain full ownership of all assets you upload. By uploading, you grant Alyxer a non-exclusive, royalty-free, worldwide licence to:</p>
+      <ul>
+        <li>Store, display, and distribute your assets to buyers on the platform</li>
+        <li>Use your username and asset name for promotional purposes (e.g. featured assets, search results)</li>
+        <li>Generate and display thumbnails or previews of your assets</li>
+      </ul>
+      <p>This licence is revoked when you delete your assets. To report IP infringement (DMCA), contact us via our community or Discord server. We will investigate and act within 72 hours.</p>
+    </div>
+
+    <div class="doc-section" id="community">
+      <h2><span class="sec-num">08</span>Community Standards</h2>
+      <p>The Alyxer community is for Roblox creators to share, learn, and collaborate. Community posts must:</p>
+      <ul>
+        <li>Be relevant to Roblox development, assets, or the Alyxer platform</li>
+        <li>Be respectful — personal attacks, harassment, or targeted abuse are not tolerated</li>
+        <li>Not contain spam, off-topic promotion, or repeated identical content</li>
+        <li>Not contain NSFW content of any kind</li>
+        <li>Not share pirated assets, leaked content, or stolen work</li>
+      </ul>
+    </div>
+
+    <div class="doc-section" id="moderation">
+      <h2><span class="sec-num">09</span>Moderation & Enforcement</h2>
+      <p>Alyxer reserves the right to take the following actions at our sole discretion:</p>
+      <ul>
+        <li>Remove any content that violates these Terms without prior notice</li>
+        <li>Issue temporary suspensions for first-time or minor violations</li>
+        <li>Permanently ban accounts for severe or repeated violations</li>
+        <li>Withhold or forfeit Robux balances for accounts banned for fraud</li>
+        <li>Report illegal activity to relevant law enforcement agencies</li>
+      </ul>
+      <p>Moderation decisions can be appealed by contacting us via Discord. Appeals are reviewed within 7 days. We reserve final judgement on all appeals.</p>
+    </div>
+
+    <div class="doc-section" id="liability">
+      <h2><span class="sec-num">10</span>Disclaimer & Limitation of Liability</h2>
+      <p>Alyxer is provided "as is" and "as available" without warranties of any kind, express or implied. To the fullest extent permitted by law:</p>
+      <ul>
+        <li>We do not guarantee continuous, uninterrupted, or error-free service</li>
+        <li>We are not liable for any direct, indirect, incidental, or consequential damages</li>
+        <li>We are not responsible for the content, quality, or functionality of third-party assets sold on the platform</li>
+        <li>We are not liable for any Robux balance lost due to account termination for ToS violations</li>
+        <li>We are not responsible for any harm caused by assets purchased on the platform</li>
+      </ul>
+    </div>
+
+    <div class="doc-section" id="changes">
+      <h2><span class="sec-num">11</span>Changes to These Terms</h2>
+      <p>We may update these Terms at any time. When we make significant changes, we will:</p>
+      <ul>
+        <li>Post a notice on the platform visible to all users</li>
+        <li>Update the "Last updated" date at the top of this page</li>
+        <li>Increment the version number</li>
+      </ul>
+      <p>Your continued use of Alyxer after changes are posted constitutes acceptance of the updated Terms.</p>
+    </div>
+
+    <div class="doc-section" id="contact">
+      <h2><span class="sec-num">12</span>Contact & Disputes</h2>
+      <p>For questions, appeals, or reports regarding these Terms:</p>
+      <ul>
+        <li>Post in the <a href="/community.html" style="color:var(--red-s);text-decoration:none">Community</a> with the tag [Legal]</li>
+        <li>Contact a moderator directly via <a href="/messages.html" style="color:var(--red-s);text-decoration:none">Messages</a></li>
+        <li>For DMCA / IP infringement: contact via Discord server</li>
+      </ul>
+      <p>Alyxer is operated independently. These Terms are governed by the laws of the operator's jurisdiction. By using the platform, you consent to resolve disputes through good-faith negotiation before pursuing legal action.</p>
+    </div>
+
+    <div class="doc-footer">
+      <span>Alyxer Marketplace · v2.0 · March 2026</span>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/community.html">Community</a>
+      <a href="/index.html">Back to Marketplace</a>
+    </div>
+  </div>
+</div>
+
+<script>
+function setActive(el) {
+  document.querySelectorAll('.doc-nav-item').forEach(a => a.classList.remove('active'));
+  el.classList.add('active');
+}
+// Highlight nav on scroll
+const sections = document.querySelectorAll('.doc-section, #overview');
+const navLinks  = document.querySelectorAll('.doc-nav-item');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}, { passive: true });
+</script>
+</body>
+</html>

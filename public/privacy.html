@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Alyxer Studios — Privacy Policy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/shared.css"/>
+<style>
+body{font-family:'Sora',sans-serif}
+.doc-layout{display:grid;grid-template-columns:220px 1fr;gap:32px;max-width:960px;margin:0 auto;padding:40px 24px 80px;align-items:start}
+.doc-nav{position:sticky;top:calc(52px + 24px);background:var(--surface);border:1px solid var(--b1);border-radius:14px;padding:14px;animation:fadeUp .3s ease both}
+.doc-nav-title{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-bottom:10px;padding:0 6px}
+.doc-nav-item{display:block;padding:7px 10px;border-radius:8px;font-size:12px;color:var(--t2);text-decoration:none;transition:all .15s;border:1px solid transparent}
+.doc-nav-item:hover{background:var(--s2);color:var(--t1)}
+.doc-nav-item.active{background:var(--blue-d);border-color:rgba(77,168,255,.15);color:var(--blue)}
+.doc-content{animation:fadeUp .3s ease both}
+.doc-header{margin-bottom:36px;padding-bottom:24px;border-bottom:1px solid var(--b1)}
+.doc-eyebrow{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.doc-title{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
+.doc-meta{font-size:12px;color:var(--t3);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.doc-version{background:var(--s2);border:1px solid var(--b1);border-radius:5px;padding:2px 8px;font-family:'JetBrains Mono',monospace;font-size:11px}
+.tldr-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:28px}
+.tldr-card{background:var(--surface);border:1px solid var(--b1);border-radius:12px;padding:14px;text-align:center}
+.tldr-ico{font-size:24px;margin-bottom:6px}
+.tldr-label{font-size:11px;font-weight:700;color:var(--t1);margin-bottom:3px}
+.tldr-desc{font-size:10.5px;color:var(--t3);line-height:1.5}
+.doc-section{margin-bottom:36px;scroll-margin-top:80px}
+.doc-section h2{font-size:16px;font-weight:700;letter-spacing:-.01em;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.doc-section h2 .sec-num{width:26px;height:26px;border-radius:7px;background:var(--blue-d);border:1px solid rgba(77,168,255,.15);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--blue);flex-shrink:0;font-family:'JetBrains Mono',monospace}
+.doc-section p{font-size:13.5px;color:var(--t2);line-height:1.85;margin-bottom:10px}
+.doc-section ul{padding-left:0;margin-bottom:12px;list-style:none;display:flex;flex-direction:column;gap:6px}
+.doc-section ul li{font-size:13.5px;color:var(--t2);line-height:1.7;padding:8px 12px;background:var(--s2);border-radius:8px;display:flex;align-items:flex-start;gap:8px}
+.doc-section ul li::before{content:'→';color:var(--blue);flex-shrink:0;font-size:12px;margin-top:2px}
+.alert-box{border-radius:12px;padding:14px 16px;margin-bottom:20px;display:flex;align-items:flex-start;gap:10px}
+.alert-box.good{background:var(--green-d);border:1px solid rgba(24,216,122,.2)}
+.alert-box.good p{color:var(--green)}
+.alert-box.info{background:var(--blue-d);border:1px solid rgba(77,168,255,.2)}
+.alert-box.info p{color:var(--blue)}
+.alert-box svg{flex-shrink:0;margin-top:1px}
+.alert-box p{font-size:13px;margin:0;line-height:1.6}
+.table-wrap{overflow-x:auto;margin-bottom:14px}
+.doc-table{width:100%;border-collapse:collapse}
+.doc-table th{font-size:10.5px;font-weight:700;text-align:left;padding:9px 12px;background:var(--s2);color:var(--t3);border-bottom:1px solid var(--b1);letter-spacing:.06em;text-transform:uppercase}
+.doc-table th:first-child{border-radius:8px 0 0 0}
+.doc-table th:last-child{border-radius:0 8px 0 0}
+.doc-table td{font-size:12.5px;color:var(--t2);padding:10px 12px;border-bottom:1px solid var(--b1);line-height:1.6;vertical-align:top}
+.doc-table td.yes{color:var(--green);font-weight:600}
+.doc-table td.no{color:var(--red-s);font-weight:600}
+.doc-table tr:last-child td{border-bottom:none}
+.doc-table tr:hover td{background:var(--s2)}
+.rights-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.right-card{background:var(--surface);border:1px solid var(--b1);border-radius:10px;padding:13px 14px}
+.right-card-title{font-size:12.5px;font-weight:700;margin-bottom:5px;display:flex;align-items:center;gap:7px}
+.right-card-desc{font-size:11.5px;color:var(--t2);line-height:1.55}
+.doc-footer{padding-top:24px;border-top:1px solid var(--b1);display:flex;gap:14px;font-size:12px;color:var(--t3);flex-wrap:wrap}
+.doc-footer a{color:var(--t2);text-decoration:none;transition:color .15s}
+.doc-footer a:hover{color:var(--t1)}
+@media(max-width:768px){.doc-layout{grid-template-columns:1fr}.doc-nav{display:none}.tldr-grid,.rights-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <a class="t-logo" href="/index.html">
+    <img src="/uploads/alyxer-logo.png" style="width:22px;height:22px;border-radius:5px;object-fit:cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt=""/>
+    <div class="t-logo-mark" style="display:none">A</div>
+    <span class="t-logo-name" data-store-name>Alyxer Studios</span>
+  </a>
+  <div class="t-sep"></div>
+  <div class="t-right">
+    <a href="/tos.html" class="btn btn-ghost btn-sm">Terms of Service</a>
+    <a href="/login.html" class="btn btn-primary btn-sm">Sign In</a>
+  </div>
+</nav>
+
+<div class="doc-layout">
+  <!-- NAV -->
+  <div class="doc-nav">
+    <div class="doc-nav-title">Contents</div>
+    <a class="doc-nav-item active" href="#overview" onclick="setActive(this)">Overview</a>
+    <a class="doc-nav-item" href="#collect" onclick="setActive(this)">1. What We Collect</a>
+    <a class="doc-nav-item" href="#use" onclick="setActive(this)">2. How We Use It</a>
+    <a class="doc-nav-item" href="#sharing" onclick="setActive(this)">3. Who We Share With</a>
+    <a class="doc-nav-item" href="#storage" onclick="setActive(this)">4. Storage & Security</a>
+    <a class="doc-nav-item" href="#discord" onclick="setActive(this)">5. Discord Integration</a>
+    <a class="doc-nav-item" href="#cookies" onclick="setActive(this)">6. Cookies & Sessions</a>
+    <a class="doc-nav-item" href="#rights" onclick="setActive(this)">7. Your Rights</a>
+    <a class="doc-nav-item" href="#retention" onclick="setActive(this)">8. Retention</a>
+    <a class="doc-nav-item" href="#children" onclick="setActive(this)">9. Children's Privacy</a>
+    <a class="doc-nav-item" href="#changes" onclick="setActive(this)">10. Changes</a>
+    <a class="doc-nav-item" href="#contact" onclick="setActive(this)">11. Contact</a>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="doc-content">
+    <div class="doc-header" id="overview">
+      <div class="doc-eyebrow">Your Privacy</div>
+      <div class="doc-title">Privacy Policy</div>
+      <div class="doc-meta">
+        <span>Last updated: <strong>March 2026</strong></span>
+        <span class="doc-version">v2.0</span>
+      </div>
+    </div>
+
+    <div class="tldr-grid">
+      <div class="tldr-card">
+        <div class="tldr-ico">🚫</div>
+        <div class="tldr-label">No Ads</div>
+        <div class="tldr-desc">We never run ads or share data with advertisers</div>
+      </div>
+      <div class="tldr-card">
+        <div class="tldr-ico">🔒</div>
+        <div class="tldr-label">No Data Sales</div>
+        <div class="tldr-desc">We never sell your personal data to anyone</div>
+      </div>
+      <div class="tldr-card">
+        <div class="tldr-ico">🗑️</div>
+        <div class="tldr-label">Right to Delete</div>
+        <div class="tldr-desc">You can request deletion of your data at any time</div>
+      </div>
+    </div>
+
+    <div class="alert-box good">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--green)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <p><strong>The short version:</strong> We only collect what's needed to run the marketplace. We never sell your data. You can request deletion at any time. We treat your data the way we'd want our own treated.</p>
+    </div>
+
+    <div class="doc-section" id="collect">
+      <h2><span class="sec-num">01</span>What We Collect</h2>
+      <p>We collect the minimum data necessary to operate Alyxer. Here's exactly what, why, and how long we keep it:</p>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <tr><th>Data</th><th>Source</th><th>Why We Need It</th><th>Required?</th></tr>
+          <tr><td>Discord User ID</td><td>Discord OAuth2</td><td>Your unique identifier — how we know who you are</td><td class="yes">Yes</td></tr>
+          <tr><td>Discord Username</td><td>Discord OAuth2</td><td>Display name on your profile and in posts</td><td class="yes">Yes</td></tr>
+          <tr><td>Discord Avatar URL</td><td>Discord OAuth2</td><td>Your profile picture</td><td class="yes">Yes</td></tr>
+          <tr><td>Email Address</td><td>Discord OAuth2</td><td>Contact for important account notices</td><td class="no">Optional</td></tr>
+          <tr><td>Uploaded asset files</td><td>You (upload)</td><td>Stored so buyers can download purchased assets</td><td class="yes">Yes (if selling)</td></tr>
+          <tr><td>Asset thumbnails</td><td>You (upload)</td><td>Displayed on asset listings</td><td class="no">Optional</td></tr>
+          <tr><td>Bio & website</td><td>You (settings)</td><td>Displayed on your public profile</td><td class="no">Optional</td></tr>
+          <tr><td>Purchase history</td><td>Platform</td><td>Proves ownership, enables re-download</td><td class="yes">Yes</td></tr>
+          <tr><td>Community posts</td><td>You (posts)</td><td>Displayed in community feed</td><td class="no">Optional</td></tr>
+          <tr><td>Session data</td><td>Platform</td><td>Keeps you logged in between page loads</td><td class="yes">Yes</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="doc-section" id="use">
+      <h2><span class="sec-num">02</span>How We Use Your Data</h2>
+      <ul>
+        <li>To operate and display the Alyxer marketplace — including your profile, assets, and purchases</li>
+        <li>To process transactions and maintain accurate purchase records</li>
+        <li>To send you notifications about your account activity (new sales, approved assets, etc.)</li>
+        <li>To respond to messages sent through the platform</li>
+        <li>To enforce our Terms of Service and prevent abuse</li>
+        <li>To improve platform performance and fix bugs using aggregated usage data</li>
+        <li>To display your username and profile to other platform users</li>
+      </ul>
+      <p>We do <strong>not</strong> use your data for advertising, profiling, or selling to third parties — ever.</p>
+    </div>
+
+    <div class="doc-section" id="sharing">
+      <h2><span class="sec-num">03</span>Who We Share Data With</h2>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <tr><th>Recipient</th><th>What They See</th><th>Why</th></tr>
+          <tr><td>Other Alyxer users</td><td>Username, avatar, public profile, community posts</td><td>Platform functionality — it's a social marketplace</td></tr>
+          <tr><td>Discord (OAuth2)</td><td>Your user ID (to verify identity on login)</td><td>Authentication only</td></tr>
+          <tr><td>Law enforcement</td><td>Data required by valid legal order</td><td>Legal compliance — only with valid legal process</td></tr>
+          <tr><td>Anyone else</td><td class="no">Nothing</td><td class="no">We don't share with anyone else, period</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="doc-section" id="storage">
+      <h2><span class="sec-num">04</span>Storage & Security</h2>
+      <ul>
+        <li>All user data is stored in a SQLite database on our private server</li>
+        <li>Uploaded files are stored on the same server's filesystem</li>
+        <li>We do not currently use third-party cloud storage (AWS, GCP, etc.) for user data</li>
+        <li>Sessions use HTTP-only, secure cookies to prevent XSS attacks</li>
+        <li>Passwords are never stored — we use Discord OAuth2 only</li>
+        <li>Database files are backed up regularly</li>
+      </ul>
+      <div class="alert-box info">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--blue)"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <p>No system is 100% secure. In the event of a data breach, we will notify affected users within 72 hours and take immediate remediation steps.</p>
+      </div>
+    </div>
+
+    <div class="doc-section" id="discord">
+      <h2><span class="sec-num">05</span>Discord Integration</h2>
+      <p>We use Discord's OAuth2 system for sign-in. When you authenticate, we request the following scopes:</p>
+      <ul>
+        <li><strong>identify</strong> — access your Discord user ID, username, and avatar</li>
+        <li><strong>email</strong> — access your email address for account purposes</li>
+      </ul>
+      <p>We do <strong>not</strong> request permission to post on your behalf, read your DMs, access your servers, or any other Discord functionality beyond the above. Your relationship with Discord is governed by <a href="https://discord.com/privacy" target="_blank" style="color:var(--blue);text-decoration:none">Discord's Privacy Policy</a>.</p>
+    </div>
+
+    <div class="doc-section" id="cookies">
+      <h2><span class="sec-num">06</span>Cookies & Sessions</h2>
+      <p>Alyxer uses a single session cookie to maintain your login state. We do not use any other cookies.</p>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <tr><th>Cookie</th><th>Purpose</th><th>Duration</th><th>Type</th></tr>
+          <tr><td><code>connect.sid</code></td><td>Keeps you logged in</td><td>Until you sign out or browser closes</td><td>HTTP-only, essential</td></tr>
+        </table>
+      </div>
+      <ul>
+        <li>We use <strong>no tracking cookies</strong></li>
+        <li>We use <strong>no advertising cookies</strong></li>
+        <li>We use <strong>no analytics cookies</strong> (no Google Analytics, Hotjar, etc.)</li>
+        <li>Our session cookie is HTTP-only, meaning JavaScript cannot access it</li>
+      </ul>
+    </div>
+
+    <div class="doc-section" id="rights">
+      <h2><span class="sec-num">07</span>Your Rights</h2>
+      <div class="rights-grid">
+        <div class="right-card">
+          <div class="right-card-title">👁️ Access</div>
+          <div class="right-card-desc">Request a full export of all data we hold about you. Contact us via community or Discord.</div>
+        </div>
+        <div class="right-card">
+          <div class="right-card-title">✏️ Correction</div>
+          <div class="right-card-desc">Update your username, bio, and website anytime in Settings. Avatar syncs with Discord.</div>
+        </div>
+        <div class="right-card">
+          <div class="right-card-title">🗑️ Deletion</div>
+          <div class="right-card-desc">Delete your account via Settings → Danger Zone. All personal data is removed within 7 days.</div>
+        </div>
+        <div class="right-card">
+          <div class="right-card-title">📦 Portability</div>
+          <div class="right-card-desc">Request an export of your assets, purchases, and posts in a standard format.</div>
+        </div>
+        <div class="right-card">
+          <div class="right-card-title">🚫 Object</div>
+          <div class="right-card-desc">Object to specific uses of your data. Note some objections may limit platform functionality.</div>
+        </div>
+        <div class="right-card">
+          <div class="right-card-title">🔒 Restriction</div>
+          <div class="right-card-desc">Request we stop actively processing your data while a dispute is resolved.</div>
+        </div>
+      </div>
+      <p>To exercise any of these rights, contact us via the community page or Discord. We will respond within 30 days.</p>
+    </div>
+
+    <div class="doc-section" id="retention">
+      <h2><span class="sec-num">08</span>Data Retention</h2>
+      <ul>
+        <li>Account data is retained for as long as your account is active</li>
+        <li>Upon account deletion, personal data (name, email, bio, avatar) is removed within 7 days</li>
+        <li>Purchase records may be retained for up to 2 years for accounting and dispute resolution purposes</li>
+        <li>Uploaded asset files are deleted immediately upon you removing the listing</li>
+        <li>Community posts you delete are removed immediately from the platform</li>
+        <li>Session data expires within 24 hours of your last activity</li>
+      </ul>
+    </div>
+
+    <div class="doc-section" id="children">
+      <h2><span class="sec-num">09</span>Children's Privacy</h2>
+      <p>Alyxer is not intended for users under 13 years old. We do not knowingly collect data from children under 13. If you believe a child under 13 has created an account:</p>
+      <ul>
+        <li>Contact us immediately via Discord or the community page</li>
+        <li>We will delete the account and all associated data within 48 hours</li>
+        <li>If you are a parent or guardian, you may request deletion of your child's data</li>
+      </ul>
+    </div>
+
+    <div class="doc-section" id="changes">
+      <h2><span class="sec-num">10</span>Changes to This Policy</h2>
+      <p>We may update this Privacy Policy. When we do:</p>
+      <ul>
+        <li>We will post a notice on the platform visible to logged-in users</li>
+        <li>We will update the "Last updated" date and version number</li>
+        <li>Significant changes will be communicated more prominently</li>
+      </ul>
+      <p>Continued use of Alyxer after changes are posted means you accept the updated policy.</p>
+    </div>
+
+    <div class="doc-section" id="contact">
+      <h2><span class="sec-num">11</span>Contact</h2>
+      <p>For privacy questions, data requests, or to exercise your rights:</p>
+      <ul>
+        <li>Post in the <a href="/community.html" style="color:var(--blue);text-decoration:none">Community</a> with the tag [Privacy]</li>
+        <li>Send a <a href="/messages.html" style="color:var(--blue);text-decoration:none">direct message</a> to a moderator</li>
+        <li>Contact via the Alyxer Discord server</li>
+      </ul>
+    </div>
+
+    <div class="doc-footer">
+      <span>Alyxer Marketplace · v2.0 · March 2026</span>
+      <a href="/tos.html">Terms of Service</a>
+      <a href="/community.html">Community</a>
+      <a href="/index.html">Back to Marketplace</a>
+    </div>
+  </div>
+</div>
+
+<script>
+function setActive(el) {
+  document.querySelectorAll('.doc-nav-item').forEach(a => a.classList.remove('active'));
+  el.classList.add('active');
+}
+const sections = document.querySelectorAll('.doc-section, #overview');
+const navLinks  = document.querySelectorAll('.doc-nav-item');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+  navLinks.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+}, { passive: true });
+</script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Alyxer Studios — Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/shared.css"/>
+<style>
+body{font-family:'Sora',sans-serif}
+.mono{font-family:'JetBrains Mono',monospace!important}
+.studio-hero{background:linear-gradient(135deg,rgba(224,53,53,.06) 0%,transparent 60%);border:1px solid var(--b1);border-radius:16px;padding:36px 32px;margin-bottom:20px;position:relative;overflow:hidden}
+.studio-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 80% at 0% 50%,rgba(224,53,53,.05) 0%,transparent 60%);pointer-events:none}
+.studio-hero-title{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+.studio-hero-sub{font-size:13.5px;color:var(--t2);line-height:1.7;max-width:520px}
+.key-box{background:var(--s2);border:1.5px solid var(--b2);border-radius:12px;padding:13px 16px;display:flex;align-items:center;gap:10px;margin-top:18px}
+.key-val{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--t1);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.04em}
+.key-actions{display:flex;gap:6px;flex-shrink:0}
+.step-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:20px}
+.step-card{background:var(--surface);border:1px solid var(--b1);border-radius:14px;padding:20px}
+.step-num{width:28px;height:28px;border-radius:8px;background:var(--red-d);border:1px solid rgba(224,53,53,.2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--red-s);margin-bottom:12px;font-family:'JetBrains Mono',monospace}
+.step-title{font-size:13.5px;font-weight:700;margin-bottom:5px}
+.step-desc{font-size:12px;color:var(--t2);line-height:1.7}
+.code-block{background:var(--s2);border:1px solid var(--b2);border-radius:10px;padding:16px 18px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--t2);line-height:1.75;overflow-x:auto;position:relative}
+.code-block .kw{color:var(--purple)}
+.code-block .str{color:var(--green)}
+.code-block .fn{color:var(--blue)}
+.code-block .cm{color:var(--t3)}
+.code-block .var{color:var(--gold)}
+.copy-code{position:absolute;top:10px;right:10px;background:var(--s3);border:1px solid var(--b2);border-radius:6px;padding:4px 10px;font-size:10px;font-weight:600;color:var(--t2);cursor:pointer;font-family:'Sora',sans-serif;transition:all .15s}
+.copy-code:hover{background:var(--s4);color:var(--t1)}
+.connect-card{background:var(--surface);border:1.5px solid var(--b1);border-radius:16px;padding:24px 26px;margin-bottom:14px}
+.connect-card.connected{border-color:rgba(24,216,122,.25);background:rgba(24,216,122,.02)}
+.connect-card.parcel-card{border-color:rgba(157,122,255,.2)}
+.connect-status{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;padding:4px 10px;border-radius:99px}
+.connect-status.active{background:var(--green-d);color:var(--green)}
+.connect-status.inactive{background:var(--s2);color:var(--t3)}
+.game-id-row{display:flex;gap:8px;margin-top:12px}
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <a class="t-logo" href="/index.html">
+    <img src="/uploads/alyxer-logo.png" style="width:22px;height:22px;border-radius:5px;object-fit:cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt=""/>
+    <div class="t-logo-mark" style="display:none">A</div>
+    <span class="t-logo-name" data-store-name>Alyxer Studios</span>
+  </a>
+  <div class="t-sep"></div>
+  <div class="t-nav">
+    <a class="ni" href="/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="ni-label">Market</span></a>
+    <a class="ni" href="/dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span class="ni-label">Dashboard</span></a>
+    <a class="ni active" href="/studio.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span class="ni-label">Studio</span></a>
+    <a class="ni" href="/inventory.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg><span class="ni-label">Inventory</span></a>
+    <a class="ni" href="/community.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span class="ni-label">Community</span></a>
+  </div>
+  <div class="t-right">
+    <a class="ni" href="/cart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></a>
+    <a class="ni" href="/notifications.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><div class="dot"></div></a>
+    <a class="ni" href="/settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></a>
+    <div class="t-sep"></div>
+    <a class="t-avatar" href="/profile.html" id="nav-av">AX</a>
+  </div>
+</nav>
+
+<div class="main" style="padding-bottom:72px">
+  <div class="content">
+
+    <div class="page-header fade-up">
+      <div class="ph-row">
+        <div><div class="ph-eyebrow">Game Integration</div><h1>Studio Connect</h1></div>
+      </div>
+      <p style="color:var(--t3);font-size:13px;margin-top:4px">Connect your Roblox game to your Alyxer store — no file downloads needed.</p>
+    </div>
+
+    <!-- API KEY HERO -->
+    <div class="studio-hero fade-up" style="margin-top:24px">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap">
+        <div>
+          <div class="studio-hero-title">Your API Key</div>
+          <div class="studio-hero-sub">Paste this into your Roblox Script. It connects your game to your Alyxer account automatically — no place file needed.</div>
+        </div>
+        <span class="connect-status inactive" id="conn-status" style="flex-shrink:0;margin-top:4px">● Not connected</span>
+      </div>
+      <div class="key-box">
+        <span class="key-val" id="api-key-val">Loading…</span>
+        <div class="key-actions">
+          <button class="btn btn-ghost btn-xs" id="key-toggle" onclick="toggleKey()">Show</button>
+          <button class="btn btn-primary btn-xs" onclick="copyKey()">Copy</button>
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--t3);margin-top:9px">⚠️ Never share this key publicly. It grants access to your seller account.</div>
+    </div>
+
+    <!-- CONNECTIONS -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px" class="fade-up-1">
+
+      <!-- ROBLOX GAME ID -->
+      <div class="connect-card" id="rblx-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:36px;height:36px;border-radius:10px;background:rgba(0,176,241,.12);display:flex;align-items:center;justify-content:center;font-size:18px">🎮</div>
+            <div>
+              <div style="font-size:13.5px;font-weight:700">Roblox Game</div>
+              <div style="font-size:11px;color:var(--t3)">Link your game page</div>
+            </div>
+          </div>
+          <span class="connect-status inactive" id="rblx-status">● Not linked</span>
+        </div>
+        <div class="game-id-row">
+          <input class="form-input" id="rblx-game-id" placeholder="Game ID (e.g. 1234567890)" style="flex:1;font-size:12px;font-family:'JetBrains Mono',monospace"/>
+          <button class="btn btn-primary btn-sm" onclick="saveGameId()">Save</button>
+        </div>
+        <div style="font-size:11px;color:var(--t3);margin-top:8px">Find it in Creator Hub → Creations → your game URL</div>
+      </div>
+
+      <!-- PARCEL -->
+      <div class="connect-card parcel-card" id="parcel-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:36px;height:36px;border-radius:10px;background:rgba(157,122,255,.12);display:flex;align-items:center;justify-content:center;font-size:18px">📦</div>
+            <div>
+              <div style="font-size:13.5px;font-weight:700">Parcel Shop</div>
+              <div style="font-size:11px;color:var(--t3)">Link your Parcel storefront</div>
+            </div>
+          </div>
+          <span class="connect-status inactive" id="parcel-status">● Not linked</span>
+        </div>
+        <div class="game-id-row">
+          <input class="form-input" id="parcel-url" placeholder="https://shop.parcelroblox.com/..." style="flex:1;font-size:12px"/>
+          <button class="btn btn-ghost btn-sm" onclick="saveParcel()">Save</button>
+        </div>
+        <div style="font-size:11px;color:var(--t3);margin-top:8px">
+          Don't have Parcel? <a href="https://parcelroblox.com" target="_blank" style="color:var(--purple);text-decoration:none">Get it here →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="card fade-up-2" style="margin-bottom:20px">
+      <div class="section-label" style="margin-bottom:16px">How to Connect</div>
+      <div class="step-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-title">Copy your API Key</div>
+          <div class="step-desc">Click Copy above. This key identifies your seller account.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-title">Add a Script in Studio</div>
+          <div class="step-desc">Open Roblox Studio, add a Script to ServerScriptService and paste the code below.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-title">Upload assets with Gamepass IDs</div>
+          <div class="step-desc">When uploading assets on Alyxer, enter the Roblox Gamepass ID for each asset.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <div class="step-title">Buyers get automatic access</div>
+          <div class="step-desc">When a buyer joins your game, the script checks ownership and gives them access instantly.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CODE SNIPPET -->
+    <div class="card fade-up-3">
+      <div class="section-header" style="margin-bottom:14px">
+        <div class="section-label">Script Code</div>
+        <button class="btn btn-ghost btn-xs" onclick="copyCode()">Copy Code</button>
+      </div>
+      <div class="code-block" id="code-block">
+        <span class="cm">-- Alyxer Game Integration Script</span><br>
+        <span class="cm">-- Place in ServerScriptService</span><br>
+        <br>
+        <span class="kw">local</span> <span class="var">API_KEY</span> = <span class="str" id="code-key">"YOUR_API_KEY_HERE"</span><br>
+        <span class="kw">local</span> <span class="var">HttpService</span> = <span class="fn">game</span>:<span class="fn">GetService</span>(<span class="str">"HttpService"</span>)<br>
+        <span class="kw">local</span> <span class="var">Players</span> = <span class="fn">game</span>:<span class="fn">GetService</span>(<span class="str">"Players"</span>)<br>
+        <span class="kw">local</span> <span class="var">MPS</span> = <span class="fn">game</span>:<span class="fn">GetService</span>(<span class="str">"MarketplaceService"</span>)<br>
+        <br>
+        <span class="cm">-- Fetch your assets from Alyxer</span><br>
+        <span class="kw">local function</span> <span class="fn">getAssets</span>()<br>
+        &nbsp;&nbsp;<span class="kw">local</span> ok, res = <span class="fn">pcall</span>(<span class="fn">HttpService</span>.RequestAsync, <span class="var">HttpService</span>, {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Url = <span class="str">"https://alyxer.xyz/api/studio/assets"</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Method = <span class="str">"GET"</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Headers = { [<span class="str">"X-API-Key"</span>] = <span class="var">API_KEY</span> }<br>
+        &nbsp;&nbsp;})<br>
+        &nbsp;&nbsp;<span class="kw">if</span> ok <span class="kw">then</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="fn">HttpService</span>:<span class="fn">JSONDecode</span>(res.Body).assets<br>
+        &nbsp;&nbsp;<span class="kw">end</span><br>
+        &nbsp;&nbsp;<span class="kw">return</span> {}<br>
+        <span class="kw">end</span><br>
+        <br>
+        <span class="cm">-- Check and grant access on player join</span><br>
+        <span class="var">Players</span>.PlayerAdded:<span class="fn">Connect</span>(<span class="kw">function</span>(player)<br>
+        &nbsp;&nbsp;<span class="fn">task.wait</span>(2)<br>
+        &nbsp;&nbsp;<span class="kw">local</span> assets = <span class="fn">getAssets</span>()<br>
+        &nbsp;&nbsp;<span class="kw">for</span> _, asset <span class="kw">in</span> <span class="fn">ipairs</span>(assets) <span class="kw">do</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">local</span> gpId = <span class="fn">tonumber</span>(asset.roblox_gamepass_id)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> gpId <span class="kw">and</span> gpId &gt; 0 <span class="kw">then</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">local</span> ok, owns = <span class="fn">pcall</span>(<span class="var">MPS</span>.UserOwnsGamePassAsync, <span class="var">MPS</span>, player.UserId, gpId)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> ok <span class="kw">and</span> owns <span class="kw">then</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cm">-- Player owns this asset! Grant access:</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(player.Name .. <span class="str">" owns "</span> .. asset.title)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cm">-- Add your logic here (give tools, tags, etc)</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">end</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">end</span><br>
+        &nbsp;&nbsp;<span class="kw">end</span><br>
+        <span class="kw">end</span>)<br>
+        <br>
+        <span class="fn">print</span>(<span class="str">"[Alyxer] Connected to your store!"</span>)
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--blue);flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span style="font-size:12px;color:var(--t2)">Enable <strong>HTTP Requests</strong> in your game settings (Game Settings → Security → Allow HTTP Requests).</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<nav class="mobile-nav">
+  <a href="/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Market</a>
+  <a href="/dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Home</a>
+  <a href="/studio.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>Studio</a>
+  <a href="/messages.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Messages</a>
+  <a href="/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>Profile</a>
+</nav>
+
+<script src="/api.js"></script>
+<script>
+let _apiKey = '';
+let _keyShown = false;
+
+document.addEventListener('DOMContentLoaded', async () => {
+  const user = await Alyxer.init(true);
+  if (!user) return;
+  const nav = document.getElementById('nav-av');
+  if (user.avatar) nav.innerHTML = `<img src="${user.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:6px"/>`;
+
+  try {
+    const data = await Alyxer.get('/api/studio/key');
+    _apiKey = data.key;
+    showKey(false);
+    // Update code block
+    document.getElementById('code-key').textContent = `"${_apiKey}"`;
+    // Mark as connected
+    const status = document.getElementById('conn-status');
+    status.className = 'connect-status active';
+    status.textContent = '● Connected';
+  } catch(e) { console.error(e); }
+
+  // Load saved game ID if any
+  try {
+    const me = await Alyxer.get('/api/me', { noCache: true });
+    // roblox_game_id stored in user profile (future)
+  } catch(e) {}
+});
+
+function showKey(visible) {
+  const el = document.getElementById('api-key-val');
+  const btn = document.getElementById('key-toggle');
+  if (visible) {
+    el.textContent = _apiKey;
+    btn.textContent = 'Hide';
+  } else {
+    el.textContent = _apiKey.slice(0,6) + '●'.repeat(20) + _apiKey.slice(-4);
+    btn.textContent = 'Show';
+  }
+  _keyShown = visible;
+}
+
+function toggleKey() { showKey(!_keyShown); }
+
+function copyKey() {
+  if (_apiKey) {
+    navigator.clipboard?.writeText(_apiKey).then(() => Alyxer.toast('API key copied!'));
+  }
+}
+
+function copyCode() {
+  const code = document.getElementById('code-block').innerText;
+  navigator.clipboard?.writeText(code).then(() => Alyxer.toast('Code copied!'));
+}
+
+async function saveGameId() {
+  const id = document.getElementById('rblx-game-id').value.trim();
+  if (!id || isNaN(id)) { Alyxer.toast('Enter a valid Game ID','error'); return; }
+  try {
+    await Alyxer.put('/api/me', { roblox_game_id: id });
+    document.getElementById('rblx-status').className = 'connect-status active';
+    document.getElementById('rblx-status').textContent = '● Linked';
+    document.getElementById('rblx-card').classList.add('connected');
+    Alyxer.toast('Game ID saved ✅');
+  } catch(e) { Alyxer.toast(e.message,'error'); }
+}
+
+async function saveParcel() {
+  const url = document.getElementById('parcel-url').value.trim();
+  if (!url || !url.startsWith('http')) { Alyxer.toast('Enter a valid Parcel URL','error'); return; }
+  try {
+    await Alyxer.put('/api/me', { parcel_link: url });
+    document.getElementById('parcel-status').className = 'connect-status active';
+    document.getElementById('parcel-status').textContent = '● Linked';
+    document.getElementById('parcel-card').classList.add('connected');
+    Alyxer.toast('Parcel shop linked ✅');
+  } catch(e) { Alyxer.toast(e.message,'error'); }
+}
+</script>
+</body>
+</html>

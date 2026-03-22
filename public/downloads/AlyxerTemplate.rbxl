@@ -1,0 +1,208 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+  <Meta name="ExplicitAutoJoints">true</Meta>
+  <External>null</External>
+  <External>nil</External>
+  <Item class="DataModel" referent="RBX0">
+    <Properties>
+      <token name="CreatorId">0</token>
+      <token name="CreatorType">0</token>
+      <int name="GameId">0</int>
+      <string name="Name">Workspace</string>
+      <token name="PlaceVersion">1</token>
+    </Properties>
+    <Item class="Workspace" referent="RBX1">
+      <Properties>
+        <bool name="StreamingEnabled">false</bool>
+        <string name="Name">Workspace</string>
+      </Properties>
+      <Item class="SpawnLocation" referent="RBX2">
+        <Properties>
+          <bool name="AllowTeamChangeOnTouch">false</bool>
+          <string name="Name">SpawnLocation</string>
+          <CoordinateFrame name="CFrame"><X>0</X><Y>0.6</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+          <Vector3 name="Size"><X>6</X><Y>1.2</Y><Z>6</Z></Vector3>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="ServerScriptService" referent="RBX3">
+      <Properties>
+        <string name="Name">ServerScriptService</string>
+      </Properties>
+      <Item class="ModuleScript" referent="RBX4">
+        <Properties>
+          <string name="Name">AlyxerStudio</string>
+          <ProtectedString name="Source"><![CDATA[
+--[[
+  ALYXER STUDIO MODULE
+  Auto-generated for your account
+  Edit API_KEY below with your key from alyxer.xyz/studio
+--]]
+local AlyxerStudio = {}
+local CONFIG = {
+  API_KEY    = "YOUR_API_KEY_HERE",
+  ALYXER_URL = "https://alyxer.xyz",
+  GAME_ID    = tostring(game.GameId),
+  DEBUG      = true,
+}
+local GAMEPASS_MAP = {}
+local Players            = game:GetService("Players")
+local MarketplaceService = game:GetService("MarketplaceService")
+local HttpService        = game:GetService("HttpService")
+local RunService         = game:GetService("RunService")
+local function log(...) if CONFIG.DEBUG then print("[Alyxer]", ...) end end
+local function ownsGamepass(player, id)
+  local ok, owns = pcall(MarketplaceService.UserOwnsGamePassAsync, MarketplaceService, player.UserId, id)
+  return ok and owns
+end
+local function checkPlayer(player)
+  for gpId, asset in pairs(GAMEPASS_MAP) do
+    if ownsGamepass(player, gpId) then
+      log(player.Name, "has", asset.name)
+      if asset.callback then pcall(asset.callback, player) end
+    end
+  end
+end
+function AlyxerStudio.registerGamepass(id, name, cb)
+  GAMEPASS_MAP[id] = { name=name, callback=cb }
+  log("Registered:", name)
+end
+function AlyxerStudio.promptPurchase(player, id)
+  MarketplaceService:PromptGamePassPurchase(player, id)
+end
+Players.PlayerAdded:Connect(function(p) task.wait(2); checkPlayer(p) end)
+for _, p in ipairs(Players:GetPlayers()) do task.spawn(function() task.wait(1); checkPlayer(p) end) end
+MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(p,id,ok) if ok and GAMEPASS_MAP[id] then checkPlayer(p) end end)
+log("Loaded — GET YOUR API KEY AT: alyxer.xyz/studio")
+return AlyxerStudio
+          ]]></ProtectedString>
+        </Properties>
+      </Item>
+      <Item class="Script" referent="RBX5">
+        <Properties>
+          <string name="Name">AlyxerSetup</string>
+          <ProtectedString name="Source"><![CDATA[
+--[[
+  ╔══════════════════════════════════════════════════╗
+  ║          ALYXER MARKETPLACE SETUP               ║
+  ║                                                  ║
+  ║  1. Get your API key from: alyxer.xyz/studio     ║
+  ║  2. Paste it in AlyxerStudio ModuleScript        ║
+  ║  3. Add your gamepasses below                    ║
+  ╚══════════════════════════════════════════════════╝
+--]]
+
+local Alyxer = require(script.Parent.AlyxerStudio)
+
+-- ── ADD YOUR GAMEPASSES HERE ───────────────────────────────────
+-- Copy a Gamepass ID from Roblox and paste it below
+-- The callback runs whenever a buyer joins your game
+
+--[[  EXAMPLE — uncomment and edit:
+
+Alyxer.registerGamepass(123456789, "Admin Panel", function(player)
+  -- Grant admin tag
+  local tag = Instance.new("BoolValue")
+  tag.Name   = "IsAdmin"
+  tag.Value  = true
+  tag.Parent = player
+  print(player.Name .. " has Admin access from Alyxer!")
+end)
+
+Alyxer.registerGamepass(987654321, "VIP Pack", function(player)
+  -- Give VIP badge, coins, etc.
+  print(player.Name .. " has VIP from Alyxer!")
+end)
+
+--]]
+
+print("[ Alyxer ] Setup complete. Add your gamepasses above!")
+print("[ Alyxer ] Get your API key at: alyxer.xyz/studio")
+          ]]></ProtectedString>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Lighting" referent="RBX6">
+      <Properties>
+        <float name="Ambient">0</float>
+        <Color3 name="BackgroundColor"><R>0.50196</R><G>0.50196</G><B>0.50196</B></Color3>
+        <float name="Brightness">2</float>
+        <Color3 name="ColorShift_Bottom"><R>0</R><G>0</G><B>0</B></Color3>
+        <Color3 name="ColorShift_Top"><R>0</R><G>0</G><B>0</B></Color3>
+        <bool name="GlobalShadows">true</bool>
+        <string name="Name">Lighting</string>
+        <token name="Technology">1</token>
+      </Properties>
+    </Item>
+    <Item class="ReplicatedStorage" referent="RBX7">
+      <Properties>
+        <string name="Name">ReplicatedStorage</string>
+      </Properties>
+    </Item>
+    <Item class="SoundService" referent="RBX8">
+      <Properties>
+        <string name="Name">SoundService</string>
+        <bool name="RespectFilteringEnabled">true</bool>
+      </Properties>
+    </Item>
+    <Item class="StarterGui" referent="RBX9">
+      <Properties>
+        <string name="Name">StarterGui</string>
+        <bool name="ResetPlayerGuiOnSpawn">true</bool>
+        <token name="ScreenOrientation">0</token>
+        <bool name="ShowDevelopmentGui">true</bool>
+      </Properties>
+      <Item class="ScreenGui" referent="RBX10">
+        <Properties>
+          <string name="Name">AlyxerWelcomeGui</string>
+          <bool name="ResetOnSpawn">false</bool>
+        </Properties>
+        <Item class="Frame" referent="RBX11">
+          <Properties>
+            <string name="Name">WelcomeFrame</string>
+            <UDim2 name="Position"><X><S>0.5</S><O>-175</O></X><Y><S>0.5</S><O>-60</O></Y></UDim2>
+            <UDim2 name="Size"><X><S>0</S><O>350</O></X><Y><S>0</S><O>120</O></Y></UDim2>
+            <Color3 name="BackgroundColor3"><R>0.08</R><G>0.06</G><B>0.1</B></Color3>
+            <float name="BackgroundTransparency">0</float>
+            <bool name="BorderSizePixel">0</bool>
+          </Properties>
+          <Item class="TextLabel" referent="RBX12">
+            <Properties>
+              <string name="Name">Title</string>
+              <UDim2 name="Position"><X><S>0</S><O>0</O></X><Y><S>0</S><O>0</O></Y></UDim2>
+              <UDim2 name="Size"><X><S>1</S><O>0</O></X><Y><S>0</S><O>60</O></Y></UDim2>
+              <Color3 name="BackgroundColor3"><R>0.88</R><G>0.21</G><B>0.21</B></Color3>
+              <float name="BackgroundTransparency">0</float>
+              <string name="Font">GothamBold</string>
+              <string name="Text">🎮 Alyxer Marketplace</string>
+              <Color3 name="TextColor3"><R>1</R><G>1</G><B>1</B></Color3>
+              <float name="TextSize">18</float>
+            </Properties>
+          </Item>
+          <Item class="TextLabel" referent="RBX13">
+            <Properties>
+              <string name="Name">Subtitle</string>
+              <UDim2 name="Position"><X><S>0</S><O>0</O></X><Y><S>0</S><O>60</O></Y></UDim2>
+              <UDim2 name="Size"><X><S>1</S><O>0</O></X><Y><S>0</S><O>60</O></Y></UDim2>
+              <Color3 name="BackgroundColor3"><R>0.08</R><G>0.06</G><B>0.1</B></Color3>
+              <string name="Font">Gotham</string>
+              <string name="Text">Add your API key at alyxer.xyz/studio to activate</string>
+              <Color3 name="TextColor3"><R>0.6</R><G>0.6</G><B>0.7</B></Color3>
+              <float name="TextSize">13</float>
+              <bool name="TextWrapped">true</bool>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+    </Item>
+    <Item class="StarterPack" referent="RBX14">
+      <Properties>
+        <string name="Name">StarterPack</string>
+      </Properties>
+    </Item>
+    <Item class="Teams" referent="RBX15">
+      <Properties>
+        <string name="Name">Teams</string>
+      </Properties>
+    </Item>
+  </Item>
+</roblox>

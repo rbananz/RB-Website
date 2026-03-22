@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Alyxer Studios — Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/shared.css"/>
+<style>
+/* ── HERO ── */
+.hero{position:relative;min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px 100px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 100% 60% at 50% 0%,rgba(200,30,30,.18) 0%,transparent 60%)}
+.hero-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.6) 0%,transparent 75%)}
+.hero-fade{position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hero-eyebrow{position:relative;z-index:1;font-size:9px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--red-s);opacity:.7;margin-bottom:20px;display:inline-flex;align-items:center;gap:10px;animation:fadeUp .4s .05s ease both;align-self:center}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';display:block;width:28px;height:1px;background:currentColor;opacity:.4}
+.hero-title{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;animation:fadeUp .5s .12s ease both;align-self:center}
+.hero-word-a{font-size:clamp(56px,9vw,100px);font-weight:900;letter-spacing:-.03em;color:#fff;line-height:.95}
+.hero-word-m{font-size:clamp(11px,1.6vw,18px);font-weight:400;letter-spacing:.5em;color:var(--red-s);opacity:.6;text-transform:uppercase;padding-right:.5em}
+.hero-tag{position:relative;z-index:1;font-size:13px;color:var(--t2);max-width:420px;line-height:1.85;margin:22px auto 28px;animation:fadeUp .5s .2s ease both;width:100%;text-align:center}
+.hero-tag strong{color:var(--t1);font-weight:500}
+.hero-search{position:relative;z-index:1;display:flex;gap:8px;width:100%;max-width:500px;animation:fadeUp .5s .28s ease both;align-self:center}
+.hs-wrap{flex:1;position:relative}
+.hs-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--t3);width:14px;height:14px;pointer-events:none}
+.hs-input{width:100%;background:rgba(14,14,18,.9);border:1px solid var(--b2);border-radius:9px;padding:11px 12px 11px 36px;color:var(--t1);font-family:'Roboto',sans-serif;font-size:13px;outline:none;transition:border .15s,box-shadow .15s}
+.hs-input::placeholder{color:var(--t3)}
+.hs-input:focus{border-color:rgba(224,53,53,.4);box-shadow:0 0 0 3px rgba(224,53,53,.08)}
+.hs-btn{background:var(--red);color:#fff;border:none;border-radius:9px;padding:11px 20px;font-family:'Roboto',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;white-space:nowrap;flex-shrink:0}
+.hs-btn:hover{background:var(--red-h);transform:translateY(-1px)}
+.hero-chips{position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:24px;animation:fadeUp .5s .36s ease both;align-self:center}
+.hchip{display:flex;align-items:center;gap:7px;background:rgba(14,14,18,.7);border:1px solid var(--b2);border-radius:99px;padding:6px 14px 6px 9px;backdrop-filter:blur(10px)}
+.hchip-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.hchip-dot.r{background:var(--red);box-shadow:0 0 6px rgba(224,53,53,.5)}
+.hchip-dot.g{background:var(--green);box-shadow:0 0 6px rgba(24,216,122,.5)}
+.hchip-dot.o{background:var(--gold);box-shadow:0 0 6px rgba(240,164,41,.5)}
+.hchip-val{font-size:12px;font-weight:700;color:var(--t1)}
+.hchip-lbl{font-size:10.5px;color:var(--t3)}
+/* ── FILTER BAR ── */
+.filter-bar{display:flex;align-items:center;gap:8px;padding:18px 28px 14px;max-width:1080px;margin:0 auto;width:100%;flex-wrap:wrap}
+.sort-sel{background:var(--s2);border:1px solid var(--b2);border-radius:7px;color:var(--t1);font-family:'Roboto',sans-serif;font-size:11px;padding:5px 26px 5px 10px;outline:none;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2355556e' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center}
+.sort-sel:focus{border-color:rgba(224,53,53,.3)}
+.view-toggle{display:flex;background:var(--s2);border:1px solid var(--b1);border-radius:7px;padding:2px}
+.vt-btn{padding:4px 7px;border-radius:5px;border:none;background:transparent;color:var(--t3);cursor:pointer;transition:all .15s;display:flex;align-items:center}
+.vt-btn svg{width:12px;height:12px}
+.vt-btn.active{background:var(--s4);color:var(--t1)}
+.result-count{font-size:11px;color:var(--t3)}
+.result-count strong{color:var(--t2)}
+/* ── GRID ── */
+.grid-wrap{padding:0 28px 80px;max-width:1080px;margin:0 auto;width:100%}
+.section-wrap{padding:20px 28px 0;max-width:1080px;margin:0 auto;width:100%}
+/* ── LIST CARD ── */
+.acard-list{background:var(--surface);border:1px solid var(--b1);border-radius:var(--r2);overflow:hidden;cursor:pointer;transition:border-color .15s,transform .15s;animation:fadeUp .3s ease both;display:flex;align-items:center}
+.acard-list:hover{border-color:rgba(224,53,53,.2);transform:translateX(2px)}
+.acard-list-thumb{width:100px;height:58px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;overflow:hidden}
+.acard-list-body{flex:1;min-width:0;padding:0 14px}
+.acard-list-title{font-size:13px;font-weight:600;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acard-list-meta{font-size:10.5px;color:var(--t3);display:flex;align-items:center;gap:6px}
+.acard-list-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding:0 12px;flex-shrink:0}
+.acard-list-price{font-size:14px;font-weight:700}
+.acard-list-price.free{color:var(--green)}
+.acard-list-actions{display:flex;gap:5px;padding:0 12px 0 0;flex-shrink:0}
+@media(max-width:600px){.filter-bar{padding:12px 14px 10px}.grid-wrap{padding:0 14px 70px}.section-wrap{padding:14px 14px 0}}
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <a class="t-logo" href="/index.html">
+    <img src="/uploads/alyxer-logo.png" style="width:22px;height:22px;border-radius:5px;object-fit:cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt=""/>
+    <div class="t-logo-mark" style="display:none">A</div>
+    <span class="t-logo-name" data-store-name>Alyxer Studios</span>
+  </a>
+  <div class="t-sep"></div>
+  <div class="t-nav">
+    <a class="ni active" href="/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="ni-label">Store</span></a>
+    <a class="ni" href="/dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span class="ni-label">Dashboard</span></a>
+    <a class="ni" href="/inventory.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg><span class="ni-label">Inventory</span></a>
+    <a class="ni" href="/community.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span class="ni-label">Community</span></a>
+    <a class="ni" href="/messages.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="ni-label">Messages</span></a>
+    <a class="ni" href="/search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="ni-label">Search</span></a>
+  </div>
+  <div class="t-right">
+    <a class="ni" href="/cart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></a>
+    <a class="ni" href="/notifications.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><div class="dot"></div></a>
+    <a class="ni" href="/settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></a>
+    <div class="t-sep"></div>
+    <a class="t-avatar" href="/profile.html">AX</a>
+  </div>
+</nav>
+
+<div class="main" style="padding-bottom:72px">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-fade"></div>
+    <div class="hero-eyebrow">✦ Official Alyxer Studios Store</div>
+    <div class="hero-title">
+      <span class="hero-word-a">Alyxer</span>
+      <span class="hero-word-m">Studios Store</span>
+    </div>
+    <p class="hero-tag">Official <strong>Roblox assets</strong> from Alyxer Studios — scripts, UI kits, maps and models, ready to drop into your game.</p>
+    <div class="hero-search">
+      <div class="hs-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="hs-input" id="srch" type="text" placeholder="Search scripts, maps, UI kits…" autocomplete="off"/>
+      </div>
+      <button class="hs-btn" onclick="loadAssets()">Search</button>
+    </div>
+    <div class="hero-chips">
+      <div class="hchip"><div class="hchip-dot g"></div><span class="hchip-val" id="chip-assets">—</span><span class="hchip-lbl">Assets Live</span></div>
+      <div class="hchip"><div class="hchip-dot r"></div><span class="hchip-val" id="chip-free">—</span><span class="hchip-lbl">Free</span></div>
+      <div class="hchip"><div class="hchip-dot o"></div><span class="hchip-val" id="chip-dl">—</span><span class="hchip-lbl">Downloads</span></div>
+    </div>
+  </section>
+  <div class="filter-bar">
+    <div class="pills" id="pills">
+      <button class="pill active" onclick="setF('all',this)">All</button>
+      <button class="pill" onclick="setF('script',this)">⚙️ Script</button>
+      <button class="pill" onclick="setF('ui',this)">🎨 UI</button>
+      <button class="pill" onclick="setF('map',this)">🗺️ Map</button>
+      <button class="pill" onclick="setF('model',this)">🧊 Model</button>
+      <button class="pill" onclick="setF('gfx',this)">💥 GFX</button>
+      <button class="pill" onclick="setF('other',this)">📦 Other</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;margin-left:auto">
+      <span class="result-count"><strong id="result-num">—</strong> results</span>
+      <select class="sort-sel" id="srt">
+        <option value="newest">Newest</option>
+        <option value="popular">Most Popular</option>
+        <option value="priceasc">Price: Low</option>
+        <option value="pricedesc">Price: High</option>
+        <option value="rating">Top Rated</option>
+      </select>
+      <div class="view-toggle">
+        <button class="vt-btn active" id="vt-grid" onclick="setView('grid')" title="Grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
+        <button class="vt-btn" id="vt-list" onclick="setView('list')" title="List"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-wrap">
+    <div id="grid" class="asset-grid"></div>
+    <div id="pagination" class="pagination"></div>
+  </div>
+</div>
+
+<nav class="mobile-nav">
+  <a href="/index.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Market</a>
+  <a href="/dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Home</a>
+  <a href="/inventory.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>Inventory</a>
+  <a href="/messages.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Messages</a>
+  <a href="/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>Profile</a>
+</nav>
+
+<script src="/api.js"></script>
+<script>
+// Handle URL params from search page
+(function(){
+  const p = new URLSearchParams(location.search);
+  if (p.get('q')) document.addEventListener('DOMContentLoaded', () => { const el = document.getElementById('srch'); if(el) el.value = p.get('q'); });
+  if (p.get('type')) document.addEventListener('DOMContentLoaded', () => { const type = p.get('type'); const pill = [...document.querySelectorAll('.pill')].find(p => p.textContent.toLowerCase().includes(type)); if(pill) pill.click(); });
+})();
+
+let _view='grid', _filter='all', _page=1;
+const PER=16;
+let _all=[];
+
+function setView(v) {
+  _view=v;
+  document.getElementById('vt-grid').classList.toggle('active',v==='grid');
+  document.getElementById('vt-list').classList.toggle('active',v==='list');
+  renderGrid();
+}
+
+function setF(f,el) {
+  _filter=f; _page=1;
+  document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  loadAssets();
+}
+
+async function loadAssets() {
+  const q    = document.getElementById('srch').value;
+  const sort = document.getElementById('srt').value;
+  const grid = document.getElementById('grid');
+  grid.className = 'asset-grid';
+  // Skeleton
+  grid.innerHTML = Array(8).fill(0).map(()=>`
+    <div style="background:var(--surface);border:1px solid var(--b1);border-radius:var(--r3);overflow:hidden">
+      <div class="skeleton" style="width:100%;aspect-ratio:16/9"></div>
+      <div style="padding:12px;display:flex;flex-direction:column;gap:8px">
+        <div class="skeleton" style="height:10px;width:50%"></div>
+        <div class="skeleton" style="height:14px;width:80%"></div>
+        <div class="skeleton" style="height:10px;width:90%"></div>
+      </div>
+    </div>`).join('');
+  try {
+    const resp = await Alyxer.get('/api/assets?' + new URLSearchParams({q, sort, type:_filter}));
+    _all = resp.assets || resp;
+    document.getElementById('chip-assets').textContent   = _all.length;
+    document.getElementById('chip-free').textContent     = _all.filter(a=>a.price===0).length;
+    document.getElementById('chip-dl').textContent = _all.reduce((s,a)=>s+(a.downloads||0),0).toLocaleString();
+    document.getElementById('result-num').textContent    = _all.length;
+
+    renderGrid();
+  } catch(e) {
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="empty-ico">📦</div><div class="empty-t">No Assets Found</div><p class="empty-s">No assets available yet. Check back soon!</p></div>`;
+    document.getElementById('chip-assets').textContent = document.getElementById('chip-free').textContent = document.getElementById('chip-creators').textContent = '0';
+    document.getElementById('result-num').textContent = '0';
+  }
+}
+
+function renderGrid() {
+  const grid = document.getElementById('grid');
+  const pag  = document.getElementById('pagination');
+  const start = (_page-1)*PER;
+  const items = _all.slice(start, start+PER);
+  const total = Math.ceil(_all.length/PER);
+  const BM={script:'b-script',ui:'b-ui',map:'b-map',model:'b-model',gfx:'b-gfx',other:'b-other'};
+  const TM={script:'thumb-b',ui:'thumb-c',map:'thumb-a',model:'thumb-e',gfx:'thumb-f',other:'thumb-d'};
+  const EM={script:'⚙️',ui:'🎨',map:'🗺️',model:'🧊',gfx:'💥',other:'📦'};
+
+  if (!items.length) {
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="empty-ico">🔍</div><div class="empty-t">No Results</div><p class="empty-s">Try a different filter.</p></div>`;
+    pag.innerHTML = '';
+    return;
+  }
+
+  if (_view === 'grid') {
+    grid.className = 'asset-grid';
+    grid.innerHTML = items.map((a,i) => {
+      const thumb = a.thumbnail ? `<img src="${a.thumbnail}" style="width:100%;height:100%;object-fit:cover"/>` : EM[a.type]||'📦';
+      const price = a.price===0 ? `<span class="acard-price free">Free</span>` : `<span class="acard-price">${a.price.toLocaleString()} R$</span>`;
+      const stars = parseFloat(a.avg_rating||0).toFixed(1);
+      return `<div class="acard" style="animation-delay:${i*.04}s" onclick="Alyxer.openAsset(${a.id})">
+        <div class="acard-thumb ${TM[a.type]||'thumb-d'}">${thumb}
+          <span class="acard-badge ${BM[a.type]||'b-other'}">${a.type.toUpperCase()}</span>
+          <div class="acard-fav ${a.wishlisted?'active':''}" onclick="event.stopPropagation();Alyxer.toggleWishlist(${a.id},this)">
+            <svg viewBox="0 0 24 24" fill="${a.wishlisted?'currentColor':'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </div>
+          <div class="acard-overlay">
+            ${a.owned
+              ? `<button class="btn-view" onclick="event.stopPropagation();Alyxer.downloadAsset(${a.id})">📥 Download</button>`
+              : `<button class="btn-view" onclick="event.stopPropagation();Alyxer.openAsset(${a.id})">View Asset</button>`}
+          </div>
+        </div>
+        <div class="acard-body">
+          <div class="acard-meta">
+            <div class="acard-av" style="background:rgba(224,53,53,.12);color:var(--red-s)">A</div>
+            <span class="acard-author">Alyxer Studios</span>
+            ${a.owned ? '<span class="acard-owned">OWNED</span>' : ''}
+          </div>
+          <div class="acard-title">${a.title}</div>
+          <div class="acard-desc">${a.description}</div>
+          <div class="acard-foot">${price}<div class="acard-stars">★ ${stars}<span>(${a.review_count||0})</span></div></div>
+        </div>
+      </div>`;
+    }).join('');
+  } else {
+    grid.className = 'asset-list';
+    grid.innerHTML = items.map((a,i) => {
+      const thumb = a.thumbnail ? `<img src="${a.thumbnail}" style="width:100%;height:100%;object-fit:cover"/>` : EM[a.type]||'📦';
+      const price = a.price===0 ? `<span class="acard-list-price free">Free</span>` : `<span class="acard-list-price">${a.price.toLocaleString()} R$</span>`;
+      return `<div class="acard-list" style="animation-delay:${i*.03}s" onclick="Alyxer.openAsset(${a.id})">
+        <div class="acard-list-thumb ${TM[a.type]||'thumb-d'}">${thumb}</div>
+        <div class="acard-list-body">
+          <div class="acard-list-title">${a.title}</div>
+          <div class="acard-list-meta"><span>Alyxer Studios</span><span>·</span><span>${a.downloads||0} downloads</span>${a.owned?'<span class="acard-owned">OWNED</span>':''}</div>
+        </div>
+        <div class="acard-list-right">${price}<span style="font-size:10.5px;color:var(--gold)">★ ${parseFloat(a.avg_rating||0).toFixed(1)}</span></div>
+        <div class="acard-list-actions" onclick="event.stopPropagation()">
+          ${a.owned ? `<button class="btn btn-success btn-sm" onclick="Alyxer.downloadAsset(${a.id})">Download</button>` : `<button class="btn btn-primary btn-sm" onclick="Alyxer.openAsset(${a.id})">View</button>`}
+          <button class="btn btn-ghost btn-sm" onclick="Alyxer.toggleWishlist(${a.id},this)">♡</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  if (total > 1) {
+    let h = '';
+    if (_page>1) h += `<button class="page-btn" onclick="goPage(${_page-1})">‹</button>`;
+    for (let p=1; p<=total; p++) {
+      if (p===1||p===total||Math.abs(p-_page)<=2) h += `<button class="page-btn ${p===_page?'active':''}" onclick="goPage(${p})">${p}</button>`;
+      else if (Math.abs(p-_page)===3) h += `<span style="color:var(--t3);padding:0 4px">…</span>`;
+    }
+    if (_page<total) h += `<button class="page-btn" onclick="goPage(${_page+1})">›</button>`;
+    pag.innerHTML = h;
+  } else pag.innerHTML = '';
+}
+
+function goPage(p) {
+  _page=p;
+  renderGrid();
+  document.querySelector('.filter-bar').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+window.loadAssets = loadAssets;
+
+document.addEventListener('DOMContentLoaded', () => {
+  Alyxer.init(false);
+  loadAssets();
+  document.getElementById('srch').addEventListener('input', ()=>{ _page=1; loadAssets(); });
+  document.getElementById('srt').addEventListener('change',  ()=>{ _page=1; loadAssets(); });
+});
+</script>
+</body>
+</html>

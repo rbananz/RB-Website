@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Alyxer Studios — Search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="/shared.css"/>
+<style>
+.search-wrap{position:relative;max-width:600px;margin:28px auto 20px}
+.search-wrap svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--t3);width:16px;height:16px;pointer-events:none}
+.search-big{width:100%;background:var(--surface);border:1.5px solid var(--b2);border-radius:12px;padding:13px 13px 13px 44px;color:var(--t1);font-size:14px;outline:none;transition:border .15s,box-shadow .15s}
+.search-big::placeholder{color:var(--t3)}
+.search-big:focus{border-color:rgba(224,53,53,.38);box-shadow:0 0 0 3px rgba(224,53,53,.07)}
+</style>
+</head>
+<body><nav class="topbar">
+  <a class="t-logo" href="/index.html">
+    <img src="/uploads/alyxer-logo.png" style="width:22px;height:22px;border-radius:5px;object-fit:cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt=""/>
+    <div class="t-logo-mark" style="display:none">A</div>
+    <span class="t-logo-name" data-store-name>Alyxer Studios</span>
+  </a>
+  <div class="t-sep"></div>
+  <div class="t-nav">
+    <a class="ni " href="/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="ni-label">Market</span></a>
+    <a class="ni " href="/dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span class="ni-label">Dashboard</span></a>
+    <a class="ni " href="/inventory.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg><span class="ni-label">Inventory</span></a>
+    <a class="ni " href="/community.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span class="ni-label">Community</span></a>
+    <a class="ni " href="/messages.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="ni-label">Messages</span></a>
+    <a class="ni active" href="/search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="ni-label">Search</span></a>
+  </div>
+  <div class="t-right">
+    <a class="ni" href="/cart.html" id="nav-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></a>
+    <a class="ni" href="/notifications.html" id="nav-notif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><div class="dot"></div></a>
+    <a class="ni" href="/settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></a>
+    <div class="t-sep"></div>
+    <a class="t-avatar" href="/profile.html" id="nav-av">AX</a>
+  </div>
+</nav>
+<div class="main" style="padding-bottom:72px">
+  <div class="content">
+    <div style="text-align:center;padding:32px 0 10px">
+      <div class="ph-eyebrow" style="justify-content:center;margin-bottom:8px">Find Assets</div>
+      <h1 style="font-size:26px;font-weight:700;letter-spacing:-.02em">Search the Marketplace</h1>
+    </div>
+    <div class="search-wrap fade-up">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input class="search-big" id="q" type="text" placeholder="Search scripts, UI kits, maps…" autofocus autocomplete="off"/>
+    </div>
+    <div class="pills fade-up-1" style="justify-content:center;margin-bottom:24px" id="type-chips">
+      <button class="pill active" onclick="setType('',this)">All</button>
+      <button class="pill" onclick="setType('script',this)">⚙️ Scripts</button>
+      <button class="pill" onclick="setType('ui',this)">🎨 UI</button>
+      <button class="pill" onclick="setType('map',this)">🗺️ Maps</button>
+      <button class="pill" onclick="setType('model',this)">🧊 Models</button>
+      <button class="pill" onclick="setType('gfx',this)">💥 GFX</button>
+      <button class="pill" onclick="setType('other',this)">📦 Other</button>
+    </div>
+    <div id="search-results"></div>
+    <div id="categories" class="fade-up-2">
+      <div class="section-label" style="margin-bottom:14px">Browse Categories</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:28px">
+        <div class="card card-hover" onclick="setType('script',document.querySelector('[onclick*=script]'))" style="text-align:center;padding:20px 14px;cursor:pointer">
+          <div style="font-size:28px;margin-bottom:8px">⚙️</div>
+          <div style="font-size:13px;font-weight:600">Scripts</div>
+          <div style="font-size:11px;color:var(--t3)">Lua & modules</div>
+        </div>
+        <div class="card card-hover" onclick="setType('ui',document.querySelector('[onclick*=\', this]'))" style="text-align:center;padding:20px 14px;cursor:pointer">
+          <div style="font-size:28px;margin-bottom:8px">🎨</div>
+          <div style="font-size:13px;font-weight:600">UI Kits</div>
+          <div style="font-size:11px;color:var(--t3)">Interfaces & menus</div>
+        </div>
+        <div class="card card-hover" style="text-align:center;padding:20px 14px;cursor:pointer" onclick="setType('map',document.querySelectorAll('#type-chips .pill')[3])">
+          <div style="font-size:28px;margin-bottom:8px">🗺️</div>
+          <div style="font-size:13px;font-weight:600">Maps</div>
+          <div style="font-size:11px;color:var(--t3)">Worlds & terrain</div>
+        </div>
+        <div class="card card-hover" style="text-align:center;padding:20px 14px;cursor:pointer" onclick="setType('model',document.querySelectorAll('#type-chips .pill')[4])">
+          <div style="font-size:28px;margin-bottom:8px">🧊</div>
+          <div style="font-size:13px;font-weight:600">Models</div>
+          <div style="font-size:11px;color:var(--t3)">3D assets</div>
+        </div>
+        <div class="card card-hover" style="text-align:center;padding:20px 14px;cursor:pointer" onclick="setType('gfx',document.querySelectorAll('#type-chips .pill')[5])">
+          <div style="font-size:28px;margin-bottom:8px">💥</div>
+          <div style="font-size:13px;font-weight:600">GFX</div>
+          <div style="font-size:11px;color:var(--t3)">Graphics & art</div>
+        </div>
+        <div class="card card-hover" style="text-align:center;padding:20px 14px;cursor:pointer" onclick="setType('other',document.querySelectorAll('#type-chips .pill')[6])">
+          <div style="font-size:28px;margin-bottom:8px">📦</div>
+          <div style="font-size:13px;font-weight:600">Other</div>
+          <div style="font-size:11px;color:var(--t3)">Everything else</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<nav class="mobile-nav">
+  <a href="/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Market</a>
+  <a href="/dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Home</a>
+  <a href="/messages.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Messages</a>
+  <a href="/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>Profile</a>
+</nav>
+<script src="/api.js"></script>
+<script>
+let _type='', _timer=null;
+const TM={script:'thumb-b',ui:'thumb-c',map:'thumb-a',model:'thumb-e',gfx:'thumb-f',other:'thumb-d'};
+const BM={script:'b-script',ui:'b-ui',map:'b-map',model:'b-model',gfx:'b-gfx',other:'b-other'};
+const EM={script:'⚙️',ui:'🎨',map:'🗺️',model:'🧊',gfx:'💥',other:'📦'};
+document.addEventListener('DOMContentLoaded', async()=>{
+  await Alyxer.init(true);
+  const nav=document.getElementById('nav-av'); const u=Alyxer.getUser();
+  if(u?.avatar) nav.innerHTML=`<img src="${u.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:6px"/>`;
+  const p=new URLSearchParams(location.search);
+  if(p.get('q')){document.getElementById('q').value=p.get('q');doSearch();}
+  if(p.get('type')){const pills=document.querySelectorAll('#type-chips .pill');pills.forEach(p=>{if(p.textContent.toLowerCase().includes(p.get('type'))){p.click();}});}
+  document.getElementById('q').addEventListener('input',()=>{clearTimeout(_timer);_timer=setTimeout(doSearch,350);});
+});
+function setType(t,el){_type=t;document.querySelectorAll('#type-chips .pill').forEach(p=>p.classList.remove('active'));if(el)el.classList.add('active');doSearch();}
+async function doSearch(){
+  const q=document.getElementById('q').value.trim();
+  if(!q&&!_type){document.getElementById('search-results').innerHTML='';document.getElementById('categories').style.display='';return;}
+  document.getElementById('categories').style.display='none';
+  const res=document.getElementById('search-results');
+  res.innerHTML='<div style="text-align:center;padding:24px;color:var(--t3);font-size:12px">Searching…</div>';
+  try{
+    const resp=await Alyxer.get('/api/assets?'+new URLSearchParams({q,type:_type}));
+    const assets=resp.assets||resp;
+    if(!assets.length){res.innerHTML='<div class="empty"><div class="empty-ico">🔍</div><div class="empty-t">No results</div><p class="empty-s">Try different keywords or filters.</p></div>';return;}
+    res.innerHTML=`<div style="font-size:12px;color:var(--t3);margin-bottom:14px">${assets.length} result${assets.length!==1?'s':''}</div><div class="asset-grid">`+
+      assets.map((a,i)=>{
+        const th=a.thumbnail?`<img src="${a.thumbnail}" style="width:100%;height:100%;object-fit:cover"/>`:(EM[a.type]||'📦');
+        return `<div class="acard" style="animation-delay:${i*.04}s" onclick="Alyxer.openAsset(${a.id})">
+          <div class="acard-thumb ${TM[a.type]||'thumb-d'}">${th}<span class="acard-badge ${BM[a.type]||'b-other'}">${a.type}</span></div>
+          <div class="acard-body">
+            <div class="acard-meta"><div class="acard-av">${(a.seller_name||'?')[0].toUpperCase()}</div><span class="acard-author">Alyxer Studios</span></div>
+            <div class="acard-title">${a.title}</div>
+            <div class="acard-foot"><span class="acard-price ${a.price===0?'free':''}">${a.price===0?'Free':a.price.toLocaleString()+' R$'}</span><div class="acard-stars">★ ${parseFloat(a.avg_rating||0).toFixed(1)}</div></div>
+          </div>
+        </div>`;
+      }).join('')+'</div>';
+  }catch(e){res.innerHTML='<div class="empty"><div class="empty-t">Search error</div></div>';}
+}
+</script>
+</body></html>

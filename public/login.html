@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sign In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:'Sora',sans-serif;background:#070709;color:#f0f0fa;overflow:hidden}
+
+/* ── BACKGROUND ── */
+.bg{position:fixed;inset:0;z-index:0}
+.bg-base{position:absolute;inset:0;background:radial-gradient(ellipse 80% 80% at 50% 0%,#1a0508 0%,#070709 55%)}
+.bg-glow-l{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(224,53,53,.12) 0%,transparent 70%);top:-100px;left:-100px;animation:floatL 8s ease-in-out infinite}
+.bg-glow-r{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(157,122,255,.06) 0%,transparent 70%);bottom:-100px;right:-50px;animation:floatR 10s ease-in-out infinite}
+.bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 0%,transparent 100%)}
+@keyframes floatL{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,40px) scale(1.05)}}
+@keyframes floatR{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-20px,-30px) scale(1.04)}}
+
+/* ── LAYOUT ── */
+.page{position:relative;z-index:1;height:100vh;display:grid;grid-template-columns:1fr 460px;align-items:stretch}
+
+/* ── LEFT PANEL ── */
+.left{display:flex;flex-direction:column;justify-content:center;padding:60px 56px;gap:0}
+.left-logo{display:flex;align-items:center;gap:12px;margin-bottom:48px}
+.left-logo-mark{width:44px;height:44px;border-radius:11px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;background:#e03535;color:#fff;flex-shrink:0;box-shadow:0 0 32px rgba(224,53,53,.35)}
+.left-logo-name{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.left-tagline{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-bottom:20px;max-width:420px}
+.left-tagline span{color:var(--red-s,#ff4d4d)}
+.left-desc{font-size:14px;color:rgba(240,240,250,.5);line-height:1.75;max-width:380px;margin-bottom:44px}
+.left-stats{display:flex;gap:32px}
+.left-stat-val{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.left-stat-lbl{font-size:11px;color:rgba(240,240,250,.4);margin-top:2px;font-weight:500}
+
+/* ── RIGHT PANEL ── */
+.right{background:rgba(11,11,15,.9);border-left:1px solid rgba(255,255,255,.055);display:flex;flex-direction:column;justify-content:center;padding:48px 44px;backdrop-filter:blur(20px)}
+.right-title{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.right-sub{font-size:13px;color:rgba(240,240,250,.45);margin-bottom:32px;line-height:1.6}
+
+/* ── DISCORD BUTTON ── */
+.discord-btn{display:flex;align-items:center;justify-content:center;gap:13px;width:100%;padding:15px 20px;border-radius:13px;background:#5865F2;color:#fff;border:none;font-family:'Sora',sans-serif;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;transition:all .2s;position:relative;overflow:hidden;box-shadow:0 4px 24px rgba(88,101,242,.3)}
+.discord-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.1) 0%,transparent 60%);pointer-events:none}
+.discord-btn:hover{background:#4752c4;transform:translateY(-2px);box-shadow:0 8px 32px rgba(88,101,242,.45)}
+.discord-btn:active{transform:translateY(0)}
+.discord-btn svg{width:22px;height:22px;flex-shrink:0}
+.discord-btn-text{display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.discord-btn-main{font-size:14px;font-weight:700;line-height:1}
+.discord-btn-sub{font-size:10px;font-weight:500;opacity:.7;line-height:1}
+
+/* ── DIVIDER ── */
+.divider{display:flex;align-items:center;gap:12px;margin:24px 0;color:rgba(240,240,250,.2);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.07)}
+
+/* ── FEATURES ── */
+.features{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px}
+.feat{display:flex;align-items:flex-start;gap:10px;padding:13px 13px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.055);border-radius:11px;transition:border-color .2s}
+.feat:hover{border-color:rgba(255,255,255,.1)}
+.feat-ico{font-size:20px;flex-shrink:0;line-height:1;margin-top:1px}
+.feat-title{font-size:12px;font-weight:700;margin-bottom:3px}
+.feat-desc{font-size:11px;color:rgba(240,240,250,.4);line-height:1.5}
+
+/* ── ERROR ── */
+.err{display:none;background:rgba(224,53,53,.1);border:1px solid rgba(224,53,53,.25);border-radius:10px;padding:12px 14px;font-size:12.5px;color:#ff6060;margin-bottom:20px;display:flex;align-items:center;gap:9px}
+.err.show{display:flex}
+.err svg{width:16px;height:16px;flex-shrink:0}
+
+/* ── FOOTER ── */
+.right-footer{margin-top:24px;font-size:11px;color:rgba(240,240,250,.3);line-height:1.8;text-align:center}
+.right-footer a{color:rgba(224,53,53,.7);text-decoration:none;transition:color .15s}
+.right-footer a:hover{color:#ff4d4d}
+
+/* ── MOBILE ── */
+@media(max-width:800px){
+  .page{grid-template-columns:1fr;overflow-y:auto}
+  .left{display:none}
+  .right{min-height:100vh;border-left:none;padding:40px 28px}
+  .right-title{font-size:24px}
+}
+</style>
+</head>
+<body>
+<div class="bg">
+  <div class="bg-base"></div>
+  <div class="bg-glow-l"></div>
+  <div class="bg-glow-r"></div>
+  <div class="bg-grid"></div>
+</div>
+
+<div class="page">
+  <!-- LEFT: MARKETING -->
+  <div class="left">
+    <div class="left-logo">
+      <div class="left-logo-mark">
+        <img src="/uploads/alyxer-logo.png" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none';this.parentElement.textContent='A'" alt=""/>
+      </div>
+      <span class="left-logo-name" id="login-store-name">Alyxer Studios</span>
+    </div>
+
+    <div class="left-tagline">
+      Official Roblox assets<br>from <span id="login-store-name2">Alyxer Studios</span>.
+    </div>
+
+    <div class="left-desc">
+      Browse and purchase premium Roblox assets made by <span id="login-store-name3">Alyxer Studios</span>. Scripts, UI kits, maps, models and more — download instantly after purchase.
+    </div>
+
+    <div class="left-stats">
+      <div>
+        <div class="left-stat-val" id="stat-assets">—</div>
+        <div class="left-stat-lbl">Assets Listed</div>
+      </div>
+      <div>
+        <div class="left-stat-val" id="stat-users">—</div>
+        <div class="left-stat-lbl">Creators</div>
+      </div>
+      <div>
+        <div class="left-stat-val" id="stat-dl">—</div>
+        <div class="left-stat-lbl">Downloads</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: SIGN IN -->
+  <div class="right">
+    <div class="right-title"><span id="login-store-name4">Alyxer Studios</span> Store</div>
+    <div class="right-sub">Sign in with Discord to access the Alyxer Studios store and purchase premium Roblox assets.</div>
+
+    <div class="err" id="err">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Sign in failed. Please try again.
+    </div>
+
+    <a class="discord-btn" href="/auth/discord">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z"/></svg>
+      <div class="discord-btn-text">
+        <span class="discord-btn-main">Continue with Discord</span>
+        <span class="discord-btn-sub">Fast, secure, one click</span>
+      </div>
+    </a>
+
+    <div class="divider">What you get</div>
+
+    <div class="features">
+      <div class="feat">
+        <div class="feat-ico">🏪</div>
+        <div>
+          <div class="feat-title">Marketplace</div>
+          <div class="feat-desc">Browse & buy premium Roblox assets</div>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-ico">📤</div>
+        <div>
+          <div class="feat-title">Sell Assets</div>
+          <div class="feat-desc">Upload and earn Robux from your work</div>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-ico">🎮</div>
+        <div>
+          <div class="feat-title">Game Connect</div>
+          <div class="feat-desc">Buyers get in-game access automatically</div>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-ico">📦</div>
+        <div>
+          <div class="feat-title">Parcel Ready</div>
+          <div class="feat-desc">Link your Parcel shop in one click</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-footer">
+      By signing in you agree to our
+      <a href="/tos.html">Terms of Service</a> and
+      <a href="/privacy.html">Privacy Policy</a>.<br>
+      Alyxer is not affiliated with Roblox Corporation.
+    </div>
+  </div>
+</div>
+
+<script>
+// Show error
+const p = new URLSearchParams(location.search);
+if (p.get('error')) document.getElementById('err').classList.add('show');
+
+// Redirect if already logged in
+fetch('/api/me').then(r=>r.json()).then(d=>{ if(d.user) location.href='/index.html'; }).catch(()=>{});
+
+// Load store name
+fetch('/api/me').then(r=>r.json()).then(d=>{
+  const n = d.store_name || (d.user && d.user._store_name) || 'Alyxer Studios';
+  ['login-store-name','login-store-name2','login-store-name3','login-store-name4'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.textContent=n;
+  });
+  document.title = n + ' — Sign In';
+}).catch(()=>{});
+
+fetch('/api/stats/public').then(r=>r.json()).then(d=>{
+  if(d.assets!==undefined){
+    const fmt=n=>n>=1000?(n/1000).toFixed(1)+'k':n;
+    document.getElementById('stat-assets').textContent=fmt(d.assets||0);
+    document.getElementById('stat-users').textContent=fmt(d.users||0);
+    document.getElementById('stat-dl').textContent=fmt(d.downloads||0);
+  }
+}).catch(()=>{
+  ['stat-assets','stat-users','stat-dl'].forEach(id=>{
+    document.getElementById(id).textContent='0';
+  });
+});
+</script>
+</body>
+</html>

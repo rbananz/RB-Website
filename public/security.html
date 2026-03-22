@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<script src="/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Alyxer Studios — Security</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="/shared.css"/>
+<style>
+.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.sec-card{background:var(--surface);border:1px solid var(--b1);border-radius:14px;padding:20px;animation:fadeUp .35s ease both}
+.sec-card.danger{border-color:rgba(224,53,53,.18);background:rgba(224,53,53,.02)}
+.session-item{display:flex;align-items:center;gap:11px;padding:11px 13px;background:var(--s2);border:1px solid var(--b1);border-radius:10px;margin-bottom:8px}
+.history-item{display:flex;align-items:center;gap:10px;font-size:12px;padding:9px 12px;background:var(--s2);border-radius:8px;margin-bottom:6px}
+@media(max-width:700px){.sec-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><nav class="topbar">
+  <a class="t-logo" href="/index.html">
+    <img src="/uploads/alyxer-logo.png" style="width:22px;height:22px;border-radius:5px;object-fit:cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt=""/>
+    <div class="t-logo-mark" style="display:none">A</div>
+    <span class="t-logo-name" data-store-name>Alyxer Studios</span>
+  </a>
+  <div class="t-sep"></div>
+  <div class="t-nav">
+    <a class="ni " href="/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="ni-label">Market</span></a>
+    <a class="ni " href="/dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span class="ni-label">Dashboard</span></a>
+    <a class="ni " href="/inventory.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg><span class="ni-label">Inventory</span></a>
+    <a class="ni " href="/community.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span class="ni-label">Community</span></a>
+    <a class="ni " href="/messages.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="ni-label">Messages</span></a>
+    <a class="ni " href="/search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="ni-label">Search</span></a>
+  </div>
+  <div class="t-right">
+    <a class="ni" href="/cart.html" id="nav-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></a>
+    <a class="ni" href="/notifications.html" id="nav-notif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><div class="dot"></div></a>
+    <a class="ni" href="/settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></a>
+    <div class="t-sep"></div>
+    <a class="t-avatar" href="/profile.html" id="nav-av">AX</a>
+  </div>
+</nav>
+<div class="main" style="padding-bottom:72px">
+  <div class="content">
+    <div class="page-header fade-up">
+      <div class="ph-row"><div><div class="ph-eyebrow">Account</div><h1>Security</h1></div></div>
+      <p style="color:var(--t3);font-size:13px;margin-top:4px">Manage your account security and active sessions.</p>
+    </div>
+    <div class="sec-grid">
+      <div class="sec-card">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px">
+          <div><div style="font-size:14px;font-weight:700;margin-bottom:3px">Discord Authentication</div><div style="font-size:12px;color:var(--t3)">Your account is secured with Discord OAuth2</div></div>
+          <span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--green-d);color:var(--green);flex-shrink:0">Active</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;background:var(--s2);border:1px solid var(--b2);border-radius:10px;padding:12px">
+          <div style="width:34px;height:34px;border-radius:8px;background:#5865F2;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z"/></svg>
+          </div>
+          <div><div style="font-size:12px;font-weight:600" id="sec-username">Loading…</div><div style="font-size:11px;color:var(--t3)">Linked Discord account</div></div>
+        </div>
+      </div>
+      <div class="sec-card">
+        <div style="font-size:14px;font-weight:700;margin-bottom:3px">Active Sessions</div>
+        <div style="font-size:12px;color:var(--t3);margin-bottom:14px">Devices currently signed into your account</div>
+        <div class="session-item">
+          <div style="width:32px;height:32px;border-radius:8px;background:var(--s3);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🖥️</div>
+          <div style="flex:1"><div style="font-size:12px;font-weight:600">Current Session</div><div style="font-size:11px;color:var(--t3)" id="sec-session">Web Browser</div></div>
+          <span style="font-size:10px;font-weight:700;background:var(--green-d);color:var(--green);padding:2px 8px;border-radius:4px">Active</span>
+        </div>
+      </div>
+      <div class="sec-card">
+        <div style="font-size:14px;font-weight:700;margin-bottom:3px">Account Created</div>
+        <div style="font-size:12px;color:var(--t3);margin-bottom:14px">When your account was created</div>
+        <div style="font-size:22px;font-weight:700" id="sec-created">—</div>
+        <div style="font-size:12px;color:var(--t3);margin-top:3px" id="sec-id"></div>
+      </div>
+      <div class="sec-card danger">
+        <div style="font-size:14px;font-weight:700;color:var(--red-s);margin-bottom:3px">Sign Out</div>
+        <div style="font-size:12px;color:var(--t2);margin-bottom:16px;line-height:1.6">Sign out of your current session.</div>
+        <a href="/auth/logout" class="btn btn-danger btn-sm">Sign Out</a>
+      </div>
+    </div>
+  </div>
+</div>
+<nav class="mobile-nav">
+  <a href="/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Market</a>
+  <a href="/dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Home</a>
+  <a href="/messages.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Messages</a>
+  <a href="/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>Profile</a>
+</nav>
+<script src="/api.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async()=>{
+  const user=await Alyxer.init(true); if(!user) return;
+  const nav=document.getElementById('nav-av');
+  if(user.avatar) nav.innerHTML=`<img src="${user.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:6px"/>`;
+  document.getElementById('sec-username').textContent=`@${user.username} · ${user.discord_id}`;
+  document.getElementById('sec-session').textContent=navigator.userAgent.includes('Chrome')?'Chrome':'Web Browser';
+  const j=new Date((user.created_at||'')+'Z');
+  document.getElementById('sec-created').textContent=j.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('sec-id').textContent=`Account ID: #${String(user.id).padStart(4,'0')}`;
+});
+</script>
+</body></html>
